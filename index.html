@@ -363,7 +363,7 @@
     .bottom-0 { bottom: 0; }
     .z-40 { z-index: 40; }
     .z-50 { z-index: 50; }
-    .bg-modal { background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); }
+    .bg-modal { background-color: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
 
     /* Full Calendar Grid Cells */
     .cal-day-cell {
@@ -414,6 +414,13 @@
       line-height: 1.25;
     }
 
+    /* Scrollable Exercise Library List */
+    .lib-scroll-box {
+      max-height: 54vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     nav.bottom-nav {
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: saturate(180%) blur(20px);
@@ -451,9 +458,10 @@
         </div>
       </div>
 
-      <!-- Desktop Tabs (3 Streamlined Tabs) -->
+      <!-- Desktop Tabs -->
       <nav class="hidden md:flex items-center card-inset p-1 gap-1">
-        <button id="tab-calendar" onclick="switchTab('calendar')" class="px-4 py-1.5 text-xs font-bold bg-lime text-dark">📅 Calendar & Trends</button>
+        <button id="tab-today" onclick="switchTab('today')" class="px-4 py-1.5 text-xs font-bold bg-lime text-dark">🏋️ Log Session</button>
+        <button id="tab-calendar" onclick="switchTab('calendar')" class="px-4 py-1.5 text-xs font-bold text-slate-400">📅 Calendar & Trends</button>
         <button id="tab-notes" onclick="switchTab('notes')" class="px-4 py-1.5 text-xs font-bold text-slate-400">📝 Journal</button>
         <button id="tab-analytics" onclick="switchTab('analytics')" class="px-4 py-1.5 text-xs font-bold text-slate-400">📈 Analytics & Levels</button>
       </nav>
@@ -486,9 +494,145 @@
 
   <main>
     <!-- ========================================================= -->
-    <!-- VIEW 1: PRIMARY CALENDAR & VISUAL TREND EXPLORER          -->
+    <!-- PRIMARY WORKOUT FLOW VIEW (Seamless Hevy Experience)      -->
     <!-- ========================================================= -->
-    <section id="view-calendar" class="space-y-4">
+    <section id="view-today" class="space-y-4">
+
+      <!-- Seamless Top Week Strip + Quick Jump to Month Calendar -->
+      <div class="card p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span id="day-badge" class="text-xs font-extrabold text-lime">MON • DEC 8</span>
+            <span id="active-week-pill" class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold bg-lime-soft text-lime">LVL 1 • WK 1</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="switchTab('calendar')" class="px-2.5 py-1 bg-surface-3 text-xs font-extrabold text-cyan">📅 Month Trends</button>
+            <button id="complete-day-btn" onclick="toggleDayComplete()" class="px-3.5 py-1 bg-lime text-on-blue text-xs font-extrabold shrink-0">Finish</button>
+          </div>
+        </div>
+
+        <!-- 7-Day Interactive Strip -->
+        <div class="flex items-center justify-between gap-1">
+          <button onclick="shiftSelectedDate(-7)" class="px-2 py-1 bg-surface-3 text-xs font-bold text-slate-300" title="Previous Week">«</button>
+          <div id="day-selector-strip" class="grid grid-cols-7 gap-1 flex-1"></div>
+          <button onclick="shiftSelectedDate(7)" class="px-2 py-1 bg-surface-3 text-xs font-bold text-slate-300" title="Next Week">»</button>
+        </div>
+
+        <h2 id="day-title" class="text-base font-extrabold text-white" style="margin:0;">Day 1: Calm Pain & Heavy Slow Quad Strength</h2>
+
+        <!-- Hevy 3-Column Live Metrics Bar -->
+        <div class="hevy-stats-strip">
+          <div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Duration</div>
+            <div id="hevy-session-duration" class="font-mono text-sm font-extrabold text-lime">00:00</div>
+          </div>
+          <div style="border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Volume</div>
+            <div id="hevy-session-volume" class="font-mono text-sm font-extrabold text-white">0 kg</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Sets Done</div>
+            <div id="hevy-session-sets" class="font-mono text-sm font-extrabold text-emerald">0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Knee Pain Check (VAS 0-10) -->
+      <div class="card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase text-slate-300">How Your Knee Feels (VAS 0–10)</span>
+          <span id="vas-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-soft text-emerald">0–3 Safe Zone</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="card-inset p-3">
+            <div class="flex justify-between mb-1">
+              <label class="text-xs font-bold text-slate-400">Before Session</label>
+              <span id="pre-vas-value" class="font-mono text-xs font-extrabold text-lime">2 / 10</span>
+            </div>
+            <input id="pre-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('pre', this.value)" class="w-full vas-slider" />
+          </div>
+
+          <div class="card-inset p-3 space-y-2">
+            <div class="flex justify-between">
+              <label class="text-xs font-bold text-slate-400">After Session</label>
+              <span id="post-vas-value" class="font-mono text-xs font-extrabold text-lime">2 / 10</span>
+            </div>
+            <input id="post-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('post', this.value)" class="w-full vas-slider" />
+            <div class="flex items-center justify-between pt-1 border-t text-xs">
+              <span class="text-slate-400">Morning stiffness normal?</span>
+              <div class="flex gap-1">
+                <button id="resp-settled-yes" onclick="set24hResponse(true)" class="px-2 py-0.5 text-xs font-bold">Yes</button>
+                <button id="resp-settled-no" onclick="set24hResponse(false)" class="px-2 py-0.5 text-xs font-bold">Stiff</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="vas-clinical-advice" class="p-2.5 rounded-lg bg-emerald-soft flex items-center justify-between gap-2">
+          <div id="vas-clinical-text" class="text-xs text-slate-200"><strong>Safe Zone (0–3):</strong> Pain is controlled. Complete sets and progress load next week.</div>
+          <button id="flareup-swap-btn" onclick="applyFlareUpProtocol()" class="hidden shrink-0 px-3 py-1 text-xs font-extrabold" style="background:#e11d48;color:#ffffff;">Swap to Holds</button>
+        </div>
+      </div>
+
+      <!-- SMART COACH SUGGESTIONS (Context-Aware based on Pain, History & Tags) -->
+      <div class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan">✨ Smart Coach Suggestions</span>
+            <h3 id="smart-suggestions-headline" class="text-sm font-extrabold text-white" style="margin:2px 0 0 0;">Tailored to your current pain & recent sessions</h3>
+          </div>
+          <button onclick="openExerciseLibraryModal(null)" class="px-3 py-1 bg-lime-soft text-lime text-xs font-extrabold">+ Library</button>
+        </div>
+        <div id="smart-suggestions-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Quick Warm-Up Card + Guided Player Trigger -->
+      <div id="warmup-card" class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-white" style="margin:0;">⚡ Warm-Up (<span id="warmup-duration-badge">6 MINS</span>)</h3>
+            <p id="warmup-subtitle" class="text-[11px] text-slate-400" style="margin:0;">Warms joint fluid before loading.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="openGuidedPlayer()" class="px-2.5 py-1 bg-cyan-soft text-xs font-extrabold text-cyan">▶ Guided</button>
+            <button id="toggle-all-warmup-btn" onclick="toggleAllWarmup()" class="px-2.5 py-1 bg-lime-soft text-xs font-extrabold text-lime">Check All</button>
+          </div>
+        </div>
+        <div id="warmup-steps-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- Day 7 Recovery Check-In -->
+      <div id="recovery-checkin-card" class="hidden card p-4 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-white" style="margin:0;">Day 7 Recovery Check-In</h3>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="card-inset p-2.5"><label class="block text-[10px] text-slate-400 mb-1">Sleep (Hrs)</label><input id="rec-sleep" type="number" step="0.5" value="8.5" onchange="updateRecoveryMetric('sleep', this.value)" class="w-full" /></div>
+          <div class="card-inset p-2.5"><label class="block text-[10px] text-slate-400 mb-1">Water (L)</label><input id="rec-hydration" type="number" step="0.25" value="3.5" onchange="updateRecoveryMetric('hydration', this.value)" class="w-full" /></div>
+          <div class="card-inset p-2.5"><label class="block text-[10px] text-slate-400 mb-1">Stiffness (0-10)</label><input id="rec-stiffness" type="number" step="1" value="1" onchange="updateRecoveryMetric('stiffness', this.value)" class="w-full" /></div>
+        </div>
+      </div>
+
+      <!-- HEVY-STYLE EXERCISE CARDS LIST -->
+      <div id="exercises-container" class="space-y-4"></div>
+
+      <!-- Hevy Bottom Action Button -> Opens Full Exercise Library -->
+      <button onclick="openExerciseLibraryModal(null)" class="w-full py-3 bg-lime text-on-blue font-extrabold text-sm">+ Add Exercise from Library</button>
+
+      <!-- Session Notes Card -->
+      <div class="card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-white" style="margin:0;">Session Notes & Court Tags</h3>
+          <span id="daily-note-saved-badge" class="hidden note-dot">📝 SAVED</span>
+        </div>
+        <div id="daily-note-tags-container" class="flex flex-wrap gap-1.5"></div>
+        <textarea id="daily-session-note-input" rows="2" oninput="updateDailyNoteText(this.value)" placeholder="Add workout notes, court feel, or knee feedback (updates Smart Suggestions)..." class="w-full"></textarea>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: CALENDAR & TREND EXPLORER (BY EXERCISE / BODY PART) -->
+    <!-- ========================================================= -->
+    <section id="view-calendar" class="hidden space-y-4">
 
       <!-- Calendar Header + Body Part / Exercise Trend Filter Bar -->
       <div class="card p-4 sm:p-5 space-y-3.5">
@@ -562,139 +706,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- WORKOUT DAY LOGGER (Opened directly from Calendar)        -->
-    <!-- ========================================================= -->
-    <section id="view-today" class="hidden space-y-4">
-
-      <!-- Top Back-to-Calendar + Hevy Session Header Bar -->
-      <div class="card p-3.5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <button onclick="switchTab('calendar')" class="px-3 py-1.5 bg-surface-3 text-xs font-extrabold text-lime">← Calendar</button>
-          <span id="active-week-pill" class="px-2.5 py-1 rounded text-[10px] font-mono font-extrabold bg-lime-soft text-lime">LEVEL 1 • WK 1</span>
-          <button id="complete-day-btn" onclick="toggleDayComplete()" class="px-4 py-1.5 bg-lime text-on-blue text-xs font-extrabold shrink-0">Finish</button>
-        </div>
-
-        <div>
-          <span id="day-badge" class="text-xs font-extrabold text-lime">DAY 1 • MON</span>
-          <h2 id="day-title" class="text-base font-extrabold text-white" style="margin:2px 0 0 0;">Day 1: Calm Pain & Heavy Slow Quad Strength</h2>
-        </div>
-
-        <!-- Hevy 3-Column Live Metrics Bar -->
-        <div class="hevy-stats-strip">
-          <div>
-            <div class="text-[10px] font-bold uppercase text-slate-400">Duration</div>
-            <div id="hevy-session-duration" class="font-mono text-sm font-extrabold text-lime">00:00</div>
-          </div>
-          <div style="border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;">
-            <div class="text-[10px] font-bold uppercase text-slate-400">Volume</div>
-            <div id="hevy-session-volume" class="font-mono text-sm font-extrabold text-white">0 kg</div>
-          </div>
-          <div>
-            <div class="text-[10px] font-bold uppercase text-slate-400">Sets Done</div>
-            <div id="hevy-session-sets" class="font-mono text-sm font-extrabold text-emerald">0 / 0</div>
-          </div>
-        </div>
-
-        <!-- Week Day Switcher Strip -->
-        <div class="flex items-center justify-between gap-1.5 pt-1">
-          <button onclick="shiftSelectedDate(-1)" class="px-2.5 py-1 bg-surface-3 text-xs font-bold text-slate-300">←</button>
-          <div id="day-selector-strip" class="grid grid-cols-7 gap-1 flex-1"></div>
-          <button onclick="shiftSelectedDate(1)" class="px-2.5 py-1 bg-surface-3 text-xs font-bold text-slate-300">→</button>
-        </div>
-      </div>
-
-      <!-- Day Purpose & Guided Timer Bar -->
-      <div class="card p-3.5 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-lime">🎯 Target Tissues & Rehab Logic</span>
-          <button onclick="openGuidedPlayer()" class="px-3 py-1 bg-lime-soft text-lime text-xs font-extrabold">▶ Guided Timer</button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-          <div class="card-inset p-2.5"><strong class="text-lime block">Targets</strong><span id="day-target-text" class="text-slate-300"></span></div>
-          <div class="card-inset p-2.5"><strong class="text-cyan block">Why It Works</strong><span id="day-why-text" class="text-slate-300"></span></div>
-          <div class="card-inset p-2.5"><strong class="text-emerald block">Progression</strong><span id="day-builds-text" class="text-slate-300"></span></div>
-        </div>
-      </div>
-
-      <!-- Compact Knee Pain Check (VAS 0-10) -->
-      <div class="card p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase text-slate-300">Knee Pain Check (VAS 0–10)</span>
-          <span id="vas-zone-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-soft text-emerald">0–3 Safe Zone</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="card-inset p-3">
-            <div class="flex justify-between mb-1">
-              <label class="text-xs font-bold text-slate-400">Before Session</label>
-              <span id="pre-vas-value" class="font-mono text-xs font-extrabold text-lime">2 / 10</span>
-            </div>
-            <input id="pre-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('pre', this.value)" class="w-full vas-slider" />
-          </div>
-
-          <div class="card-inset p-3 space-y-2">
-            <div class="flex justify-between">
-              <label class="text-xs font-bold text-slate-400">After Session</label>
-              <span id="post-vas-value" class="font-mono text-xs font-extrabold text-lime">2 / 10</span>
-            </div>
-            <input id="post-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('post', this.value)" class="w-full vas-slider" />
-            <div class="flex items-center justify-between pt-1 border-t text-xs">
-              <span class="text-slate-400">Next morning stiffness normal?</span>
-              <div class="flex gap-1">
-                <button id="resp-settled-yes" onclick="set24hResponse(true)" class="px-2 py-0.5 text-xs font-bold">Yes</button>
-                <button id="resp-settled-no" onclick="set24hResponse(false)" class="px-2 py-0.5 text-xs font-bold">Stiff</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="vas-clinical-advice" class="p-2.5 rounded-lg bg-emerald-soft flex items-center justify-between gap-2">
-          <div id="vas-clinical-text" class="text-xs text-slate-200"><strong>Safe Zone (0–3):</strong> Pain is controlled. Complete sets and progress load next week.</div>
-          <button id="flareup-swap-btn" onclick="applyFlareUpProtocol()" class="hidden shrink-0 px-3 py-1 text-xs font-extrabold" style="background:#e11d48;color:#ffffff;">Swap to Holds</button>
-        </div>
-      </div>
-
-      <!-- Quick Warm-Up Card -->
-      <div id="warmup-card" class="card p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-extrabold text-white" style="margin:0;">⚡ Warm-Up (<span id="warmup-duration-badge">6 MINS</span>)</h3>
-            <p id="warmup-subtitle" class="text-[11px] text-slate-400" style="margin:0;">Warms joint fluid before loading.</p>
-          </div>
-          <button id="toggle-all-warmup-btn" onclick="toggleAllWarmup()" class="px-3 py-1 bg-lime-soft text-xs font-extrabold text-lime">Check All</button>
-        </div>
-        <div id="warmup-steps-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
-      </div>
-
-      <!-- Day 7 Recovery Check-In -->
-      <div id="recovery-checkin-card" class="hidden card p-4 space-y-2.5">
-        <h3 class="text-sm font-extrabold text-white" style="margin:0;">Day 7 Recovery Check-In</h3>
-        <div class="grid grid-cols-3 gap-2">
-          <div class="card-inset p-2.5"><label class="block text-[10px] text-slate-400 mb-1">Sleep (Hrs)</label><input id="rec-sleep" type="number" step="0.5" value="8.5" onchange="updateRecoveryMetric('sleep', this.value)" class="w-full" /></div>
-          <div class="card-inset p-2.5"><label class="block text-[10px] text-slate-400 mb-1">Water (L)</label><input id="rec-hydration" type="number" step="0.25" value="3.5" onchange="updateRecoveryMetric('hydration', this.value)" class="w-full" /></div>
-          <div class="card-inset p-2.5"><label class="block text-[10px] text-slate-400 mb-1">Stiffness (0-10)</label><input id="rec-stiffness" type="number" step="1" value="1" onchange="updateRecoveryMetric('stiffness', this.value)" class="w-full" /></div>
-        </div>
-      </div>
-
-      <!-- HEVY-STYLE EXERCISE CARDS LIST -->
-      <div id="exercises-container" class="space-y-4"></div>
-
-      <!-- Hevy Bottom Action Button -->
-      <button onclick="openAddExerciseModal()" class="w-full py-3 bg-lime text-on-blue font-extrabold text-sm">+ Add Exercise</button>
-
-      <!-- Session Notes Card -->
-      <div class="card p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-white" style="margin:0;">Session Notes & Tags</h3>
-          <span id="daily-note-saved-badge" class="hidden note-dot">📝 SAVED</span>
-        </div>
-        <div id="daily-note-tags-container" class="flex flex-wrap gap-1.5"></div>
-        <textarea id="daily-session-note-input" rows="2" oninput="updateDailyNoteText(this.value)" placeholder="Add workout notes, court feel, or knee feedback..." class="w-full"></textarea>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- VIEW 2: JOURNAL (WEEKLY & MONTHLY VIEWS + NOTE INDICATORS) -->
+    <!-- VIEW 3: JOURNAL (WEEKLY & MONTHLY VIEWS + NOTE INDICATORS) -->
     <!-- ========================================================= -->
     <section id="view-notes" class="hidden space-y-4">
       <div class="card p-4 sm:p-5 space-y-3">
@@ -737,7 +749,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 3: ANALYTICS, REHAB LEVELS & MULTI-WEEK SETTINGS     -->
+    <!-- VIEW 4: ANALYTICS, REHAB LEVELS & MULTI-WEEK SETTINGS     -->
     <!-- ========================================================= -->
     <section id="view-analytics" class="hidden space-y-4">
 
@@ -796,11 +808,15 @@
     </section>
   </main>
 
-  <!-- Clean 3-Tab Bottom Navigation Bar (No Routines or Workout Tabs) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav grid grid-cols-3 px-2">
-    <button id="mob-tab-calendar" onclick="switchTab('calendar')" class="flex flex-col items-center justify-center text-lime font-extrabold">
+  <!-- Clean Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav grid grid-cols-4 px-1">
+    <button id="mob-tab-today" onclick="switchTab('today')" class="flex flex-col items-center justify-center text-lime font-extrabold">
+      <span class="text-base leading-none">🏋️</span>
+      <span class="text-[11px] mt-1">Log</span>
+    </button>
+    <button id="mob-tab-calendar" onclick="switchTab('calendar')" class="flex flex-col items-center justify-center text-slate-400">
       <span class="text-base leading-none">📅</span>
-      <span class="text-[11px] mt-1">Calendar</span>
+      <span class="text-[11px] mt-1">Trends</span>
     </button>
     <button id="mob-tab-notes" onclick="switchTab('notes')" class="flex flex-col items-center justify-center text-slate-400">
       <span class="text-base leading-none">📝</span>
@@ -808,32 +824,68 @@
     </button>
     <button id="mob-tab-analytics" onclick="switchTab('analytics')" class="flex flex-col items-center justify-center text-slate-400">
       <span class="text-base leading-none">📈</span>
-      <span class="text-[11px] mt-1">Analytics</span>
+      <span class="text-[11px] mt-1">Levels</span>
     </button>
   </nav>
 
-  <!-- Add / Replace Exercise Modal -->
-  <div id="add-exercise-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
-    <div class="card max-w-md w-full p-5 space-y-3">
-      <div class="flex justify-between items-center"><h3 id="ex-modal-title" class="text-base font-extrabold text-white" style="margin:0;">Add Exercise</h3><button onclick="closeAddExerciseModal()" class="text-slate-400 px-2">✕</button></div>
-      <div class="space-y-1.5">
-        <span class="text-[10px] font-bold uppercase text-slate-400">Quick Patellar-Friendly Presets</span>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" onclick="fillPresetExercise('Spanish Squat Isometric Hold', 'isometric', 'Patellar Tendon & Quads', 'Sit back at 60° knee angle for 45s.')" class="p-2 card-inset text-left text-xs font-bold text-lime">Spanish Squat Hold</button>
-          <button type="button" onclick="fillPresetExercise('Slant Board Goblet Squat', 'reps', 'VMO & Patellar Tendon', '3s slow lowering, knees past toes.')" class="p-2 card-inset text-left text-xs font-bold text-lime">Slant Board Squat</button>
-          <button type="button" onclick="fillPresetExercise('ATG Split Squat', 'reps', 'Quads, Tendon & Hip Flexor', 'Full depth hamstring-to-calf lunge.')" class="p-2 card-inset text-left text-xs font-bold text-cyan">ATG Split Squat</button>
-          <button type="button" onclick="fillPresetExercise('Seated Soleus Calf Raise', 'reps', 'Soleus & Achilles Shock Absorption', 'Bent-knee calf raise to unload knee.')" class="p-2 card-inset text-left text-xs font-bold text-cyan">Seated Soleus Raise</button>
+  <!-- ========================================================= -->
+  <!-- SEARCHABLE EXERCISE LIBRARY & CUSTOM CREATOR MODAL        -->
+  <!-- ========================================================= -->
+  <div id="add-exercise-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-3">
+    <div class="card max-w-lg w-full p-4 sm:p-5 space-y-3">
+      <div class="flex justify-between items-center">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-lime">Patellar & Squash Exercise Library</span>
+          <h3 id="ex-modal-title" class="text-base font-extrabold text-white" style="margin:2px 0 0 0;">Add Exercise to Session</h3>
         </div>
+        <button onclick="closeAddExerciseModal()" class="px-2.5 py-1 bg-surface-3 text-slate-300 font-bold">✕</button>
       </div>
-      <form onsubmit="handleAddExercise(event)" class="space-y-2.5 border-t pt-2.5">
-        <input id="new-ex-name" type="text" required placeholder="Exercise Name" class="w-full" />
-        <div class="grid grid-cols-2 gap-2">
-          <select id="new-ex-type"><option value="reps">Reps (Count)</option><option value="isometric">Isometric (Seconds)</option></select>
-          <input id="new-ex-tempo" type="text" value="3s Down / 3s Up" />
+
+      <!-- Mode Toggle: Browse Library vs Create Custom -->
+      <div class="card-inset p-1 grid grid-cols-2 gap-1">
+        <button id="lib-mode-browse" onclick="setLibraryModalMode('browse')" class="py-1.5 text-xs font-extrabold bg-lime text-on-blue">📚 Browse Library (20+)</button>
+        <button id="lib-mode-custom" onclick="setLibraryModalMode('custom')" class="py-1.5 text-xs font-bold text-slate-300">✍️ Create Custom Move</button>
+      </div>
+
+      <!-- BROWSE LIBRARY PANEL -->
+      <div id="lib-browse-panel" class="space-y-2.5">
+        <div class="flex gap-2">
+          <input id="lib-search-input" type="text" oninput="renderExerciseLibraryList()" placeholder="Search exercises (e.g., Spanish, Slant, RDL, Calf)..." class="flex-1" />
+          <select id="lib-category-filter" onchange="renderExerciseLibraryList()" class="text-xs">
+            <option value="ALL">All Areas</option>
+            <option value="Patellar Tendon">Patellar Tendon</option>
+            <option value="Quads & VMO">Quads & VMO</option>
+            <option value="Hamstrings & Glutes">Hamstrings & Glutes</option>
+            <option value="Calves & Ankles">Calves & Ankles</option>
+            <option value="Core & Groin">Core & Groin</option>
+          </select>
         </div>
-        <input id="new-ex-target" type="text" placeholder="Target Muscle / Tissue" class="w-full" />
-        <input id="new-ex-cue" type="text" placeholder="Why & How to Perform" class="w-full" />
-        <div class="flex justify-end gap-2"><button type="button" onclick="closeAddExerciseModal()" class="px-4 py-2 bg-surface-3 text-xs text-white">Cancel</button><button type="submit" id="ex-modal-submit-btn" class="px-4 py-2 bg-lime text-on-blue text-xs font-extrabold">Add Exercise</button></div>
+
+        <div id="exercise-library-items" class="lib-scroll-box space-y-2"></div>
+      </div>
+
+      <!-- CREATE CUSTOM EXERCISE PANEL -->
+      <form id="lib-custom-panel" onsubmit="handleAddCustomExercise(event)" class="hidden space-y-2.5">
+        <input id="new-ex-name" type="text" required placeholder="Exercise Name (e.g., Decline Single-Leg Squat)" class="w-full" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="new-ex-type">
+            <option value="reps">Reps (Count)</option>
+            <option value="isometric">Isometric (Seconds)</option>
+          </select>
+          <select id="new-ex-category">
+            <option value="Patellar Tendon">Patellar Tendon</option>
+            <option value="Quads & VMO">Quads & VMO</option>
+            <option value="Hamstrings & Glutes">Hamstrings & Glutes</option>
+            <option value="Calves & Ankles">Calves & Ankles</option>
+            <option value="Core & Groin">Core & Groin</option>
+          </select>
+        </div>
+        <input id="new-ex-tempo" type="text" value="3s Down / 3s Up" placeholder="Tempo / Prescription" class="w-full" />
+        <input id="new-ex-cue" type="text" placeholder="Form Cue & Rehab Benefit" class="w-full" />
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAddExerciseModal()" class="px-4 py-2 bg-surface-3 text-xs text-white">Cancel</button>
+          <button type="submit" id="ex-modal-submit-btn" class="px-4 py-2 bg-lime text-on-blue text-xs font-extrabold">Save & Add</button>
+        </div>
       </form>
     </div>
   </div>
@@ -894,8 +946,32 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'squash_tendon_pro_hevy_v2';
+    const STORAGE_KEY = 'squash_tendon_pro_hevy_v3';
     const QUICK_NOTE_TAGS = ['Court Session Today', 'Tendon Strap Used', 'Morning Stiffness', 'Flare-Up', 'Felt Springy'];
+
+    const EXERCISE_LIBRARY = [
+      { id: 'lib-1', name: 'Spanish Squat Isometric Hold (60°)', category: 'Patellar Tendon', type: 'isometric', method: 'ISOMETRIC HOLD', prescription: '4 sets × 45s hold • Rest 90s', defaultWeight: 20, defaultTarget: 45, defaultSets: 4, kneeDominant: true, painSafe: true, whyItHelps: 'Gold-standard patellar tendon pain reliever at 60° knee flexion without joint compression.', howToDoIt: 'Strap behind knees, sit back with vertical shins and hold steady for 45s.' },
+      { id: 'lib-2', name: 'Wall Sit Isometric Hold (60°)', category: 'Patellar Tendon', type: 'isometric', method: 'ISOMETRIC HOLD', prescription: '3 sets × 45s hold • Rest 60s', defaultWeight: 0, defaultTarget: 45, defaultSets: 3, kneeDominant: true, painSafe: true, whyItHelps: 'Zero-equipment tendon analgesia ideal before or after squash matches.', howToDoIt: 'Press lower back into wall, knees bent ~60°, drive through heels.' },
+      { id: 'lib-3', name: 'Single-Leg Leg Extension Isometric (60°)', category: 'Patellar Tendon', type: 'isometric', method: 'ISOMETRIC HOLD', prescription: '3 sets × 45s/leg', defaultWeight: 25, defaultTarget: 45, defaultSets: 3, kneeDominant: true, painSafe: true, whyItHelps: 'Prevents your healthy leg from hiding strength deficits in the sore tendon.', howToDoIt: 'Set machine arm to 60°, lift pad 1 inch with one leg and hold.' },
+      { id: 'lib-4', name: 'Overcoming Isometric Squat Push (60°)', category: 'Patellar Tendon', type: 'isometric', method: 'ISOMETRIC HOLD', prescription: '3 sets × 30s push', defaultWeight: 60, defaultTarget: 30, defaultSets: 3, kneeDominant: true, painSafe: true, whyItHelps: 'Builds elastic tendon stiffness for explosive split-steps without soreness.', howToDoIt: 'Push upward at 85% effort against pinned barbell at 60° knee angle.' },
+      { id: 'lib-5', name: 'Decline Board Slow Eccentric Squat (25°)', category: 'Patellar Tendon', type: 'reps', method: 'HEAVY SLOW', prescription: '3 sets × 8 reps • 4s down', defaultWeight: 20, defaultTarget: 8, defaultSets: 3, kneeDominant: true, painSafe: false, whyItHelps: 'Classic Purdam/Alfredson protocol isolating the patellar tendon under slow tension.', howToDoIt: 'Stand on 25° slant board, lower for 4 seconds, use both legs to stand up.' },
+      { id: 'lib-6', name: 'ATG Split Squat (Knees-Over-Toes)', category: 'Quads & VMO', type: 'reps', method: 'KNEES-OVER-TOES', prescription: '3 sets × 8 reps/leg • 3s down', defaultWeight: 16, defaultTarget: 8, defaultSets: 3, kneeDominant: true, painSafe: false, whyItHelps: 'Builds deep-lunge tendon resilience for digging low front-court drop shots.', howToDoIt: 'Cover calf with hamstring on front leg, keep back leg straight.' },
+      { id: 'lib-7', name: 'Poliquin Step-Up (25° Slant Board)', category: 'Quads & VMO', type: 'reps', method: 'KNEES-OVER-TOES', prescription: '3 sets × 12 reps/leg • 3s down', defaultWeight: 10, defaultTarget: 12, defaultSets: 3, kneeDominant: true, painSafe: false, whyItHelps: 'Targets VMO and patellar tendon in the first 30° of squash lunge braking.', howToDoIt: 'Slowly lower opposite heel over 3 seconds to lightly kiss the floor.' },
+      { id: 'lib-8', name: 'Peterson Step-Up (Heel Lifted)', category: 'Quads & VMO', type: 'reps', method: 'KNEES-OVER-TOES', prescription: '3 sets × 10 reps/leg', defaultWeight: 8, defaultTarget: 10, defaultSets: 3, kneeDominant: true, painSafe: false, whyItHelps: 'Strengthens the exact ball-of-foot push-off mechanics from the T.', howToDoIt: 'Lift heel of working leg on low step, lower opposite heel slowly.' },
+      { id: 'lib-9', name: 'Heel-Elevated Full-Depth ATG Squat', category: 'Quads & VMO', type: 'reps', method: 'KNEES-OVER-TOES', prescription: '4 sets × 8 reps • 3s down, 3s up', defaultWeight: 50, defaultTarget: 8, defaultSets: 4, kneeDominant: true, painSafe: false, whyItHelps: 'Heavy slow resistance (HSR) thickens patellar tendon collagen fibers.', howToDoIt: 'Heels on slant board/plates, upright torso, 3s descent to full depth.' },
+      { id: 'lib-10', name: 'ATG Reverse Nordic Curl (Controlled)', category: 'Quads & VMO', type: 'reps', method: 'KNEES-OVER-TOES', prescription: '3 sets × 6 reps • 4s back', defaultWeight: 0, defaultTarget: 6, defaultSets: 3, kneeDominant: true, painSafe: false, whyItHelps: 'Stretches tight rectus femoris while strengthening the tendon under length.', howToDoIt: 'Kneel on pad, keep hips straight, lean back slowly within pain ≤ 3/10.' },
+      { id: 'lib-11', name: 'Weighted Patrick Step-Up (Heel Flat)', category: 'Quads & VMO', type: 'reps', method: 'KNEES-OVER-TOES', prescription: '3 sets × 12 reps/leg', defaultWeight: 12, defaultTarget: 12, defaultSets: 3, kneeDominant: true, painSafe: false, whyItHelps: 'Improves ankle dorsiflexion and knee tracking with zero heel lift.', howToDoIt: 'Keep working heel glued to step while pushing knee forward past toes.' },
+      { id: 'lib-12', name: 'Backward Sled Drag / Treadmill Walk', category: 'Quads & VMO', type: 'isometric', method: 'BLOOD FLOW', prescription: '4 sets × 60s continuous', defaultWeight: 25, defaultTarget: 60, defaultSets: 4, kneeDominant: false, painSafe: true, whyItHelps: 'Pumps nutrient-rich blood into the patellar tendon with zero eccentric impact.', howToDoIt: 'Walk backward rolling toe-to-heel with short, rhythmic steps.' },
+      { id: 'lib-13', name: 'Romanian Deadlift (RDL)', category: 'Hamstrings & Glutes', type: 'reps', method: 'POSTERIOR CHAIN', prescription: '3 sets × 8 reps • 3s down', defaultWeight: 70, defaultTarget: 8, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Builds hip-hinge deceleration power so hamstrings unload your kneecap.', howToDoIt: 'Soft 15° knee bend, push hips straight back until deep hamstring stretch.' },
+      { id: 'lib-14', name: 'Single-Leg Glute Bridge Isometric', category: 'Hamstrings & Glutes', type: 'isometric', method: 'POSTERIOR CHAIN', prescription: '3 sets × 40s/side', defaultWeight: 15, defaultTarget: 40, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Activates glutes to stabilize pelvis during wide front-court lunges.', howToDoIt: 'Drive through heel, keep hips level, squeeze glute at top.' },
+      { id: 'lib-15', name: 'Nordic Hamstring Lower (Assisted)', category: 'Hamstrings & Glutes', type: 'reps', method: 'POSTERIOR CHAIN', prescription: '3 sets × 5 reps • 4s down', defaultWeight: 0, defaultTarget: 5, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Protects hamstrings and acts as a dynamic brake for the knee joint.', howToDoIt: 'Lower torso slowly toward floor with band assistance or push-up catch.' },
+      { id: 'lib-16', name: 'Seated Soleus Calf Raise (Bent Knee)', category: 'Calves & Ankles', type: 'reps', method: 'LOWER LEG ARMOR', prescription: '3 sets × 15 reps • 2s pause', defaultWeight: 30, defaultTarget: 15, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'The soleus absorbs up to 6x bodyweight on court landings, sparing your knee.', howToDoIt: 'Sit with knees at 90°, pause 2s in deep stretch at bottom of each rep.' },
+      { id: 'lib-17', name: 'Standing Single-Leg Calf Raise', category: 'Calves & Ankles', type: 'reps', method: 'LOWER LEG ARMOR', prescription: '3 sets × 12 reps/leg', defaultWeight: 16, defaultTarget: 12, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Builds Achilles and gastrocnemius springiness for explosive T-movement.', howToDoIt: 'Straight knee, full stretch at bottom, press high over big toe.' },
+      { id: 'lib-18', name: 'Wall Tibialis Anterior Raises', category: 'Calves & Ankles', type: 'reps', method: 'LOWER LEG ARMOR', prescription: '3 sets × 20 reps', defaultWeight: 0, defaultTarget: 20, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Strengthens the shin muscle that acts as your first line of lunge deceleration.', howToDoIt: 'Lean back against wall, pull toes up toward shins and pause 1s at top.' },
+      { id: 'lib-19', name: 'Copenhagen Adductor Plank', category: 'Core & Groin', type: 'isometric', method: 'SQUASH GROIN', prescription: '3 sets × 30s/side', defaultWeight: 0, defaultTarget: 30, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Prevents groin strains and medial knee collapse on wide lateral lunges.', howToDoIt: 'Top knee/ankle on bench, lift hips into a straight side plank.' },
+      { id: 'lib-20', name: 'Half-Kneeling Landmine Rotational Press', category: 'Core & Groin', type: 'reps', method: 'SQUASH POWER', prescription: '3 sets × 8 reps/side', defaultWeight: 25, defaultTarget: 8, defaultSets: 3, kneeDominant: false, painSafe: true, whyItHelps: 'Trains rotational forehand/backhand power with zero knee impact.', howToDoIt: 'Kneel on pad, brace abs, rotate ribcage and punch barbell upward.' },
+      { id: 'lib-21', name: 'ATG Couch Stretch (Hip Flexor & Quad)', category: 'Core & Groin', type: 'isometric', method: 'ATG MOBILITY', prescription: '2 sets × 60s/side', defaultWeight: 0, defaultTarget: 60, defaultSets: 2, kneeDominant: false, painSafe: true, whyItHelps: 'Releases resting quad tension pulling upward on your patellar tendon.', howToDoIt: 'Back shin up against wall, squeeze glute on rear leg, stay upright.' }
+    ];
 
     const WEEK_BLOCKS = {
       1: { week: 1, badge: 'WEEK 1 • BASELINE', title: 'Week 1: Tendon Adaptation', desc: 'Master 3s lowering tempo & keep pain ≤ 3/10.', loadDeltaKg: 0, volMult: 1.0 },
@@ -1309,11 +1385,11 @@
     };
 
     const BODY_PART_KEYWORDS = {
-      'Patellar Tendon': ['patellar', 'spanish squat', 'poliquin', 'peterson', 'wall sit', 'overcoming'],
-      'Quads & VMO': ['quad', 'vmo', 'atg split', 'heel-elevated', 'reverse nordic', 'leg extension'],
-      'Hamstrings & Glutes': ['hamstring', 'glute', 'romanian', 'rdl'],
+      'Patellar Tendon': ['patellar', 'spanish squat', 'poliquin', 'peterson', 'wall sit', 'overcoming', 'decline'],
+      'Quads & VMO': ['quad', 'vmo', 'atg split', 'heel-elevated', 'reverse nordic', 'leg extension', 'patrick', 'sled'],
+      'Hamstrings & Glutes': ['hamstring', 'glute', 'romanian', 'rdl', 'nordic'],
       'Calves & Ankles': ['calf', 'soleus', 'achilles', 'ankle', 'tibialis'],
-      'Core & Groin': ['core', 'adductor', 'copenhagen', 'pallof', 'landmine', 'pancake']
+      'Core & Groin': ['core', 'adductor', 'copenhagen', 'pallof', 'landmine', 'pancake', 'couch stretch']
     };
 
     let timerState = { duration: 45, remaining: 45, label: '45s HOLD', running: false, intervalId: null };
@@ -1482,7 +1558,7 @@
       appState.selectedDateStr = nextMonday;
       appState.calendarMonthStr = nextMonday.slice(0, 7);
       selectProgramWeek(nextWk);
-      switchTab('calendar');
+      switchTab('today');
     }
 
     function selectRehabLevel(levelId) {
@@ -1509,34 +1585,282 @@
     }
 
     function switchTab(tabName) {
-      ['calendar', 'today', 'notes', 'analytics'].forEach(t => {
+      ['today', 'calendar', 'notes', 'analytics'].forEach(t => {
         const viewEl = document.getElementById(`view-${t}`);
         if (viewEl) viewEl.classList.toggle('hidden', t !== tabName);
-      });
-
-      const activeNavTab = tabName === 'today' ? 'calendar' : tabName;
-      ['calendar', 'notes', 'analytics'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (btn) {
-          btn.className = t === activeNavTab
+          btn.className = t === tabName
             ? 'px-4 py-1.5 text-xs font-bold bg-lime text-dark'
             : 'px-4 py-1.5 text-xs font-bold text-slate-400';
         }
         const mob = document.getElementById(`mob-tab-${t}`);
         if (mob) {
-          mob.className = t === activeNavTab
+          mob.className = t === tabName
             ? 'flex flex-col items-center justify-center text-lime font-extrabold'
             : 'flex flex-col items-center justify-center text-slate-400';
         }
       });
 
-      if (tabName === 'calendar') renderFullCalendarView();
       if (tabName === 'today') renderTodayView();
+      if (tabName === 'calendar') renderFullCalendarView();
       if (tabName === 'notes') renderNotesJournalView();
       if (tabName === 'analytics') renderAnalyticsView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // =========================================================
+    // SMART COACH SUGGESTIONS ENGINE (PAIN + HISTORY + CONTEXT)
+    // =========================================================
+    function buildSmartCoachSuggestions(dayLog) {
+      const peakPain = Math.max(dayLog.preVas || 0, dayLog.postVas || 0);
+      const isStiff = dayLog.settled24h === false || (dayLog.noteTags || []).includes('Morning Stiffness');
+      const hasCourt = (dayLog.noteTags || []).includes('Court Session Today') || (dayLog.dailyNote || '').toLowerCase().includes('squash') || (dayLog.dailyNote || '').toLowerCase().includes('court');
+      const currentNames = new Set((dayLog.exercises || []).map(e => e.name));
+
+      const yesterdayStr = addDaysToDateStr(dayLog.dateStr, -1);
+      const yestLog = appState.logsByDate[yesterdayStr];
+      const heavyKneeYesterday = yestLog && yestLog.completed && (yestLog.exercises || []).some(e => e.kneeDominant && e.type === 'reps');
+
+      const picks = [];
+      let headline = 'Tailored to your current pain & recent sessions';
+
+      if (peakPain >= 4 || isStiff) {
+        headline = `Pain Relief Mode (VAS ${peakPain}/10) — Calming Tendon Irritation`;
+        picks.push({
+          libId: 'lib-1',
+          reason: `Pain is ${peakPain}/10${isStiff ? ' with morning stiffness' : ''}. 45s holds numb patellar pain signals without joint shear.`,
+          badge: 'PAIN RELIEF'
+        });
+        picks.push({
+          libId: 'lib-12',
+          reason: 'Zero-eccentric backward blood flow flushes stiffness out of the tendon safely.',
+          badge: 'GENTLE BLOOD FLOW'
+        });
+      } else if (hasCourt) {
+        headline = 'Match / Court Day Detected — Tendon Priming & Calf Armor';
+        picks.push({
+          libId: 'lib-2',
+          reason: 'You tagged a Court Session today. A 3×45s Wall Sit primes tendon analgesia before stepping on court.',
+          badge: 'PRE-COURT PRIMER'
+        });
+        picks.push({
+          libId: 'lib-16',
+          reason: 'Seated Soleus raises strengthen your landing shock absorber without fatiguing quads.',
+          badge: 'SHOCK ABSORBER'
+        });
+      } else if (heavyKneeYesterday) {
+        headline = '48h Tendon Recovery Window — Unload Knee, Build Posterior & Groin';
+        picks.push({
+          libId: 'lib-13',
+          reason: 'You loaded quads heavily yesterday. RDLs build lunge braking power while letting patellar collagen rebuild.',
+          badge: 'KNEE SPARING'
+        });
+        picks.push({
+          libId: 'lib-19',
+          reason: 'Copenhagen planks armor your adductors for wide side-to-side squash lunges.',
+          badge: 'GROIN ARMOR'
+        });
+      } else {
+        headline = `Green Light (Pain ${peakPain}/10) — Optimal Window for Collagen Remodeling`;
+        picks.push({
+          libId: 'lib-6',
+          reason: 'Pain is ≤ 3/10. Deep ATG Split Squats remodel tendon fibers in your front-court lunge angle.',
+          badge: 'TENDON REMODEL'
+        });
+        picks.push({
+          libId: 'lib-7',
+          reason: 'Slant-board Poliquin step-ups build VMO control during the first 30° of split-step braking.',
+          badge: 'VMO & BRAKING'
+        });
+      }
+
+      const resolved = [];
+      picks.forEach(p => {
+        const libItem = EXERCISE_LIBRARY.find(x => x.id === p.libId);
+        if (libItem && !currentNames.has(libItem.name)) {
+          resolved.push({ item: libItem, reason: p.reason, badge: p.badge });
+        }
+      });
+
+      if (resolved.length < 2) {
+        const fallbackPool = EXERCISE_LIBRARY.filter(x => !currentNames.has(x.name) && (peakPain >= 4 ? x.painSafe : true));
+        for (const fb of fallbackPool) {
+          if (resolved.length >= 2) break;
+          if (!resolved.some(r => r.item.id === fb.id)) {
+            resolved.push({
+              item: fb,
+              reason: fb.whyItHelps,
+              badge: fb.category.toUpperCase()
+            });
+          }
+        }
+      }
+
+      return { headline, suggestions: resolved };
+    }
+
+    function addLibraryExerciseById(libId) {
+      const item = EXERCISE_LIBRARY.find(x => x.id === libId);
+      if (!item) return;
+
+      const lvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
+      const wk = WEEK_BLOCKS[appState.programWeek] || WEEK_BLOCKS[1];
+      const scaledWeight = item.defaultWeight > 0
+        ? Math.max(0, Math.round(((item.defaultWeight * lvl.weightMult) + wk.loadDeltaKg) * 2) / 2)
+        : 0;
+      const scaledTarget = item.type === 'isometric' && item.kneeDominant && item.defaultTarget >= 30
+        ? Math.round((item.defaultTarget + lvl.isoBonus) * wk.volMult)
+        : item.defaultTarget;
+
+      const sets = [];
+      for (let i = 0; i < (item.defaultSets || 3); i++) {
+        sets.push({ id: `s-${Date.now()}-${i}`, weight: scaledWeight, target: scaledTarget, pain: 1, completed: false });
+      }
+
+      const newObj = {
+        id: 'ex-' + Date.now(),
+        name: item.name,
+        method: item.method,
+        type: item.type,
+        prescription: item.prescription,
+        targetMuscle: item.category,
+        whyItHelps: item.whyItHelps,
+        howToDoIt: item.howToDoIt,
+        userNote: '',
+        kneeDominant: item.kneeDominant,
+        sets
+      };
+
+      const day = getCurrentDayLog();
+      if (replaceExerciseIndex !== null && day.exercises[replaceExerciseIndex]) {
+        day.exercises[replaceExerciseIndex] = newObj;
+        showToast(`Replaced with "${item.name}"`);
+      } else {
+        day.exercises.push(newObj);
+        showToast(`Added "${item.name}" to workout!`);
+      }
+
+      saveState();
+      closeAddExerciseModal();
+      renderTodayView();
+    }
+
+    // =========================================================
+    // EXERCISE LIBRARY MODAL (BROWSE + SEARCH + CUSTOM)
+    // =========================================================
+    function openExerciseLibraryModal(replaceIdx = null) {
+      replaceExerciseIndex = replaceIdx;
+      document.getElementById('ex-modal-title').textContent = replaceIdx !== null
+        ? 'Replace Exercise from Library'
+        : 'Add Exercise from Library';
+      setLibraryModalMode('browse');
+      renderExerciseLibraryList();
+      document.getElementById('add-exercise-modal').classList.remove('hidden');
+    }
+
+    function closeAddExerciseModal() {
+      replaceExerciseIndex = null;
+      document.getElementById('add-exercise-modal').classList.add('hidden');
+    }
+
+    function setLibraryModalMode(mode) {
+      const isBrowse = mode === 'browse';
+      document.getElementById('lib-browse-panel').classList.toggle('hidden', !isBrowse);
+      document.getElementById('lib-custom-panel').classList.toggle('hidden', isBrowse);
+
+      document.getElementById('lib-mode-browse').className = isBrowse
+        ? 'py-1.5 text-xs font-extrabold bg-lime text-on-blue'
+        : 'py-1.5 text-xs font-bold text-slate-300';
+      document.getElementById('lib-mode-custom').className = !isBrowse
+        ? 'py-1.5 text-xs font-extrabold bg-lime text-on-blue'
+        : 'py-1.5 text-xs font-bold text-slate-300';
+    }
+
+    function renderExerciseLibraryList() {
+      const q = (document.getElementById('lib-search-input')?.value || '').toLowerCase();
+      const cat = document.getElementById('lib-category-filter')?.value || 'ALL';
+      const currentNames = new Set((getCurrentDayLog().exercises || []).map(e => e.name));
+
+      const filtered = EXERCISE_LIBRARY.filter(item => {
+        if (cat !== 'ALL' && item.category !== cat) return false;
+        if (q && !item.name.toLowerCase().includes(q) && !item.category.toLowerCase().includes(q) && !item.whyItHelps.toLowerCase().includes(q)) {
+          return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('exercise-library-items');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card-inset p-4 text-center text-xs text-slate-400">No matching exercises. Switch to <strong>Create Custom Move</strong> above to add any exercise!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const alreadyIn = currentNames.has(item.name);
+        return `
+          <div class="card-inset p-3 flex items-start justify-between gap-2.5">
+            <div class="space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[9px] font-mono font-extrabold bg-lime-soft text-lime">${item.category}</span>
+                <span class="text-[10px] font-mono text-cyan font-bold">${item.prescription}</span>
+                ${alreadyIn ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-soft text-emerald">In Workout</span>' : ''}
+              </div>
+              <div class="text-xs font-extrabold text-white">${item.name}</div>
+              <p class="text-[11px] text-slate-400" style="margin:0;">${item.whyItHelps}</p>
+            </div>
+            <button onclick="addLibraryExerciseById('${item.id}')" class="px-3 py-2 bg-lime text-on-blue text-xs font-extrabold shrink-0">
+              ${replaceExerciseIndex !== null ? 'Swap' : '+ Add'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddCustomExercise(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-ex-name').value.trim();
+      const type = document.getElementById('new-ex-type').value;
+      const category = document.getElementById('new-ex-category').value;
+      const tempo = document.getElementById('new-ex-tempo').value.trim();
+      const cue = document.getElementById('new-ex-cue').value.trim() || 'Move with smooth, controlled tempo.';
+      if (!name) return;
+
+      const newObj = {
+        id: 'c-' + Date.now(),
+        name,
+        method: type === 'isometric' ? 'ISOMETRIC HOLD' : 'KNEES-OVER-TOES',
+        type,
+        prescription: `3 sets • ${tempo}`,
+        targetMuscle: category,
+        whyItHelps: cue,
+        howToDoIt: cue,
+        userNote: '',
+        kneeDominant: category === 'Patellar Tendon' || category === 'Quads & VMO',
+        sets: [
+          { id: 's1', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false },
+          { id: 's2', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false },
+          { id: 's3', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false }
+        ]
+      };
+
+      const day = getCurrentDayLog();
+      if (replaceExerciseIndex !== null && day.exercises[replaceExerciseIndex]) {
+        day.exercises[replaceExerciseIndex] = newObj;
+        showToast(`Replaced with "${name}".`);
+      } else {
+        day.exercises.push(newObj);
+        showToast(`Added "${name}".`);
+      }
+
+      saveState();
+      closeAddExerciseModal();
+      renderTodayView();
+    }
+
+    // =========================================================
+    // LEVELS & MULTI-WEEK SETTINGS
+    // =========================================================
     function renderLevelsAndWeeksSettings() {
       const currentLvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
       const currentWk = WEEK_BLOCKS[appState.programWeek] || WEEK_BLOCKS[1];
@@ -1727,18 +2051,34 @@
       document.getElementById('hevy-session-sets').textContent = `${doneSets} / ${totalSets}`;
     }
 
+    function renderSmartSuggestionsCard(day) {
+      const { headline, suggestions } = buildSmartCoachSuggestions(day);
+      document.getElementById('smart-suggestions-headline').textContent = headline;
+      document.getElementById('smart-suggestions-list').innerHTML = suggestions.map(s => `
+        <div class="card-inset p-3 flex items-start justify-between gap-2">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded text-[9px] font-mono font-extrabold bg-cyan-soft text-cyan">${s.badge}</span>
+              <span class="text-[10px] font-mono text-slate-400">${s.item.category}</span>
+            </div>
+            <div class="text-xs font-extrabold text-white">${s.item.name}</div>
+            <p class="text-[11px] text-slate-300" style="margin:0;">${s.reason}</p>
+          </div>
+          <button onclick="addLibraryExerciseById('${s.item.id}')" class="px-2.5 py-1.5 bg-lime text-on-blue text-xs font-extrabold shrink-0">+ Add</button>
+        </div>
+      `).join('');
+    }
+
     function renderTodayView() {
       const day = getCurrentDayLog();
 
       renderDaySelectorStrip();
       renderVasMonitor();
       updateHevyLiveSessionBar(day);
+      renderSmartSuggestionsCard(day);
 
-      document.getElementById('day-badge').textContent = `DAY ${day.dayNumber} • ${formatHumanDate(day.dateStr).toUpperCase()}`;
+      document.getElementById('day-badge').textContent = `${formatHumanDate(day.dateStr).toUpperCase()} • DAY ${day.dayNumber}`;
       document.getElementById('day-title').textContent = day.title;
-      document.getElementById('day-target-text').textContent = day.target;
-      document.getElementById('day-why-text').textContent = day.why;
-      document.getElementById('day-builds-text').textContent = day.buildsInto;
       document.getElementById('complete-day-btn').textContent = day.completed ? 'Finished ✓' : 'Finish';
 
       const recCard = document.getElementById('recovery-checkin-card');
@@ -1772,7 +2112,7 @@
 
               <div class="flex items-center gap-1">
                 ${isIso ? `<button onclick="startQuickIsoTimer(${ex.sets[0]?.target || 45})" class="px-2.5 py-1 bg-lime-soft text-lime text-[11px] font-mono font-extrabold">⏱ ${ex.sets[0]?.target || 45}s</button>` : ''}
-                <button onclick="openReplaceExerciseModal(${exIdx})" class="px-2 py-1 bg-surface-3 text-slate-300 text-xs font-bold" title="Replace Exercise">⇄</button>
+                <button onclick="openExerciseLibraryModal(${exIdx})" class="px-2 py-1 bg-surface-3 text-slate-300 text-xs font-bold" title="Swap from Library">⇄</button>
                 <button onclick="toggleExerciseNoteDrawer('${ex.id}')" class="px-2 py-1 ${hasExNote ? 'bg-cyan-soft text-cyan' : 'bg-surface-3 text-slate-300'} text-xs font-bold" title="Note">📝</button>
                 <button onclick="removeExercise(${exIdx})" class="px-2 py-1 text-slate-400 text-xs" title="Remove">✕</button>
               </div>
@@ -1874,6 +2214,7 @@
       if (i >= 0) d.noteTags.splice(i, 1); else d.noteTags.push(tag);
       saveState();
       renderDailyNotesCard();
+      renderSmartSuggestionsCard(d);
       renderDaySelectorStrip();
     }
 
@@ -1883,6 +2224,7 @@
       saveState();
       const badge = document.getElementById('daily-note-saved-badge');
       if (badge) badge.classList.toggle('hidden', !dayHasNotes(d));
+      renderSmartSuggestionsCard(d);
       renderDaySelectorStrip();
     }
 
@@ -1932,75 +2274,8 @@
       saveState();
     }
 
-    function openAddExerciseModal() {
-      replaceExerciseIndex = null;
-      document.getElementById('ex-modal-title').textContent = 'Add Exercise';
-      document.getElementById('ex-modal-submit-btn').textContent = 'Add Exercise';
-      document.getElementById('add-exercise-modal').classList.remove('hidden');
-    }
-
-    function openReplaceExerciseModal(exIdx) {
-      replaceExerciseIndex = exIdx;
-      document.getElementById('ex-modal-title').textContent = 'Replace Exercise';
-      document.getElementById('ex-modal-submit-btn').textContent = 'Replace Exercise';
-      document.getElementById('add-exercise-modal').classList.remove('hidden');
-    }
-
-    function closeAddExerciseModal() {
-      replaceExerciseIndex = null;
-      document.getElementById('add-exercise-modal').classList.add('hidden');
-    }
-
-    function fillPresetExercise(name, type, target, cue) {
-      document.getElementById('new-ex-name').value = name;
-      document.getElementById('new-ex-type').value = type;
-      document.getElementById('new-ex-target').value = target;
-      document.getElementById('new-ex-cue').value = cue;
-    }
-
-    function handleAddExercise(e) {
-      e.preventDefault();
-      const name = document.getElementById('new-ex-name').value.trim();
-      const type = document.getElementById('new-ex-type').value;
-      const tempo = document.getElementById('new-ex-tempo').value.trim();
-      const targetMuscle = document.getElementById('new-ex-target').value.trim() || 'Patellar Tendon & Quads';
-      const cue = document.getElementById('new-ex-cue').value.trim() || 'Move with smooth, controlled tempo.';
-      if (!name) return;
-
-      const newObj = {
-        id: 'c-' + Date.now(),
-        name,
-        method: type === 'isometric' ? 'ISOMETRIC HOLD' : 'KNEES-OVER-TOES',
-        type,
-        prescription: `3 sets • ${tempo}`,
-        targetMuscle,
-        whyItHelps: cue,
-        howToDoIt: cue,
-        userNote: '',
-        kneeDominant: true,
-        sets: [
-          { id: 's1', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false },
-          { id: 's2', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false },
-          { id: 's3', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false }
-        ]
-      };
-
-      const day = getCurrentDayLog();
-      if (replaceExerciseIndex !== null && day.exercises[replaceExerciseIndex]) {
-        day.exercises[replaceExerciseIndex] = newObj;
-        showToast(`Replaced with "${name}".`);
-      } else {
-        day.exercises.push(newObj);
-        showToast(`Added "${name}".`);
-      }
-
-      saveState();
-      closeAddExerciseModal();
-      renderTodayView();
-    }
-
     // =========================================================
-    // TAB 1: FULL CALENDAR & TREND EXPLORER (BY EXERCISE / BODY PART)
+    // TAB 2: FULL CALENDAR & TREND EXPLORER
     // =========================================================
     function setCalendarMetric(metric) {
       appState.calMetric = metric;
@@ -2035,6 +2310,7 @@
 
     function getAllUniqueExercisesForFilter() {
       const names = new Set();
+      EXERCISE_LIBRARY.forEach(item => names.add(item.name));
       BASE_PROGRAM.forEach(d => d.exercises.forEach(ex => names.add(ex.name)));
       Object.values(appState.logsByDate).forEach(d => (d.exercises || []).forEach(ex => names.add(ex.name)));
       return Array.from(names).filter(name => {
@@ -2184,7 +2460,6 @@
 
       document.getElementById('full-calendar-grid').innerHTML = cells.join('');
 
-      // Render Selected Day Summary Card
       const selLog = getCurrentDayLog();
       const hasNote = dayHasNotes(selLog);
       const exNotes = selLog.exercises.filter(ex => (ex.userNote || '').trim());
@@ -2199,7 +2474,7 @@
             </div>
             <h3 class="text-base font-extrabold text-white" style="margin:6px 0 0 0;">${selLog.title}</h3>
           </div>
-          <button onclick="switchTab('today')" class="px-4 py-2 bg-lime text-on-blue text-xs font-extrabold">Open Workout Logger →</button>
+          <button onclick="switchTab('today')" class="px-4 py-2 bg-lime text-on-blue text-xs font-extrabold">Log / Edit Workout →</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           <div class="card-inset p-3">
@@ -2213,7 +2488,6 @@
         </div>
       `;
 
-      // Render Monthly Trend Bar Timeline
       const scopeName = appState.calExercise !== 'ALL' ? appState.calExercise : (appState.calBodyPart !== 'ALL' ? appState.calBodyPart : 'All Exercises');
       const metricTitle = metric === 'pain' ? 'Pain (VAS)' : (metric === 'weight' ? `Top Load (${appState.unit})` : 'Total Reps / Hold Seconds');
       document.getElementById('calendar-trend-chart-title').textContent = `${metricTitle} • ${scopeName}`;
@@ -2240,7 +2514,7 @@
     }
 
     // =========================================================
-    // TAB 2: JOURNAL (WEEKLY & MONTHLY VIEWS)
+    // TAB 3: JOURNAL (WEEKLY & MONTHLY VIEWS)
     // =========================================================
     function setJournalViewMode(mode) {
       appState.journalMode = mode;
@@ -2332,7 +2606,7 @@
       if (!entries.length) {
         document.getElementById('journal-entries-container').innerHTML = `
           <div class="card p-6 text-center text-xs text-slate-400">
-            No journal notes found for this ${mode} filter. Tap any day on the Calendar to add notes!
+            No journal notes found for this ${mode} filter. Add notes in your session log to see them here!
           </div>
         `;
         return;
@@ -2363,7 +2637,7 @@
     }
 
     // =========================================================
-    // TAB 3: ANALYTICS & REHAB LEVELS
+    // TAB 4: ANALYTICS & REHAB LEVELS
     // =========================================================
     function renderAnalyticsView() {
       renderLevelsAndWeeksSettings();
@@ -2603,15 +2877,15 @@
     function renderAll() {
       document.getElementById('unit-toggle').textContent = appState.unit.toUpperCase();
       renderLevelsAndWeeksSettings();
-      renderFullCalendarView();
       renderTodayView();
+      renderFullCalendarView();
       updateTimerUI();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderAll();
-      switchTab('calendar');
+      switchTab('today');
       setInterval(() => {
         sessionSeconds++;
         const el = document.getElementById('hevy-session-duration');

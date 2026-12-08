@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SquashTendon Pro — Bulletproof Knees & Squash Rehab</title>
-  <meta name="theme-color" content="#0a0a0c" />
+
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#1d4ed8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SquashTendon Pro" />
   <meta name="application-name" content="SquashTendon Pro" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -30,11 +32,11 @@
         var copied = document.execCommand('copy');
         document.body.removeChild(textArea);
         if (typeof showToast === 'function') {
-          showToast(copied ? 'Complete app code copied! Paste into index.html on GitHub.' : 'Select all and copy from the code panel.', copied ? 'success' : 'warning');
+          showToast(copied ? 'Complete app code copied! Paste into index.html on GitHub.' : 'Select all and copy from the code panel.');
         }
       } catch (err) {
         if (typeof showToast === 'function') {
-          showToast('Could not auto-copy in this frame.', 'warning');
+          showToast('Could not auto-copy in this frame.');
         }
       }
     };
@@ -42,19 +44,21 @@
 
   <style>
     :root {
-      --bg-pure: #08090b;
-      --surface-1: #121418;
-      --surface-2: #1a1d24;
-      --surface-3: #252932;
-      --lime: #a4ff00;
-      --cyan: #00e5ff;
-      --pink: #ff2e63;
-      --amber: #ffb020;
-      --emerald: #22c55e;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-pure: #f1f5fb;
+      --surface-1: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --primary-blue: #1d4ed8;
+      --primary-blue-hover: #1e40af;
+      --sky-blue: #0284c7;
+      --pink: #e11d48;
+      --amber: #d97706;
+      --emerald: #059669;
+      --border: #dbe4f0;
+      --border-strong: #bfdbfe;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
     }
 
     *, *::before, *::after {
@@ -133,15 +137,17 @@
     .pt-3 { padding-top: 0.75rem; }
     .pb-3 { padding-bottom: 0.75rem; }
 
+    /* Crisp Blue & White Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(14, 16, 21, 0.88);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: calc(0.65rem + env(safe-area-inset-top)) 1rem 0.65rem 1rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     main {
@@ -151,43 +157,46 @@
       padding: 1rem;
     }
 
+    /* Clean White & Soft Ice-Blue Surfaces */
     .card {
-      background: linear-gradient(180deg, #181b22 0%, #12141a 100%);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 1.25rem;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     .card-inset {
-      background: #0c0e12;
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: #f6f9fe;
+      border: 1px solid #e2ebf7;
       border-radius: 0.95rem;
     }
     .hero-card {
-      background: radial-gradient(110% 100% at 100% 0%, rgba(164, 255, 0, 0.16) 0%, rgba(0, 229, 255, 0.08) 45%, #151820 100%);
-      border: 1px solid rgba(164, 255, 0, 0.28);
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #f0f9ff 100%);
+      border: 1.5px solid #bfdbfe;
       border-radius: 1.4rem;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
     }
 
-    .text-white { color: #ffffff; }
-    .text-slate-200 { color: #e2e8f0; }
-    .text-slate-300 { color: #cbd5e1; }
-    .text-slate-400 { color: #94a3b8; }
+    /* High-Legibility Blue & Slate Typography */
+    .text-white { color: #0f172a; }
+    .text-pure-white { color: #ffffff; }
+    .text-slate-200 { color: #1e293b; }
+    .text-slate-300 { color: #334155; }
+    .text-slate-400 { color: #64748b; }
     .text-slate-500 { color: #64748b; }
-    .text-dark { color: #08090b; }
-    .text-lime { color: var(--lime); }
-    .text-cyan { color: var(--cyan); }
+    .text-dark { color: #ffffff; }
+    .text-lime { color: var(--primary-blue); }
+    .text-cyan { color: var(--sky-blue); }
     .text-pink { color: var(--pink); }
     .text-amber { color: var(--amber); }
     .text-emerald { color: var(--emerald); }
 
-    .bg-lime { background-color: var(--lime); }
-    .bg-lime-soft { background-color: rgba(164, 255, 0, 0.14); border: 1px solid rgba(164, 255, 0, 0.35); }
-    .bg-cyan-soft { background-color: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.32); }
-    .bg-emerald-soft { background-color: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
-    .bg-amber-soft { background-color: rgba(255, 176, 32, 0.14); border: 1px solid rgba(255, 176, 32, 0.35); }
-    .bg-pink-soft { background-color: rgba(255, 46, 99, 0.15); border: 1px solid rgba(255, 46, 99, 0.38); }
-    .bg-surface-3 { background-color: var(--surface-3); }
+    .bg-lime { background-color: var(--primary-blue); color: #ffffff; }
+    .bg-lime-soft { background-color: #dbeafe; border: 1px solid #93c5fd; }
+    .bg-cyan-soft { background-color: #e0f2fe; border: 1px solid #7dd3fc; }
+    .bg-emerald-soft { background-color: #dcfce7; border: 1px solid #86efac; }
+    .bg-amber-soft { background-color: #fef3c7; border: 1px solid #fcd34d; }
+    .bg-pink-soft { background-color: #ffe4e6; border: 1px solid #fda4af; }
+    .bg-surface-3 { background-color: #e8eef7; color: #1e293b; }
 
     .font-mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     .font-bold { font-weight: 700; }
@@ -215,6 +224,7 @@
     .border-b { border-bottom: 1px solid var(--border); }
     .line-through { text-decoration: line-through; }
 
+    /* Interactive Controls */
     button {
       cursor: pointer;
       border: none;
@@ -227,9 +237,9 @@
     button:active { transform: scale(0.97); }
 
     input[type="number"], input[type="text"], select, textarea {
-      background-color: #1c2029;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
       border-radius: 0.75rem;
       padding: 0.55rem 0.65rem;
       font-size: 16px !important;
@@ -237,13 +247,14 @@
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--lime);
-      box-shadow: 0 0 0 2px rgba(164, 255, 0, 0.2);
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
     }
 
+    /* Clean Mobile-First Set Row Cards */
     .set-row-card {
-      background: #0d0f14;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #f8fafd;
+      border: 1px solid #dbe4f0;
       border-radius: 0.95rem;
       padding: 0.65rem 0.75rem;
       display: grid;
@@ -252,8 +263,8 @@
       align-items: center;
     }
     .set-row-card.completed {
-      background: rgba(34, 197, 94, 0.09);
-      border-color: rgba(34, 197, 94, 0.35);
+      background: #eff6ff;
+      border-color: #93c5fd;
     }
     .set-field-box {
       display: flex;
@@ -275,12 +286,13 @@
       font-weight: 700;
     }
 
+    /* Range Slider */
     input[type="range"].vas-slider {
       -webkit-appearance: none;
       appearance: none;
       height: 12px;
       border-radius: 9999px;
-      background: linear-gradient(90deg, #22c55e 0%, #a4ff00 30%, #ffb020 55%, #ff2e63 100%);
+      background: linear-gradient(90deg, #10b981 0%, #3b82f6 35%, #f59e0b 65%, #e11d48 100%);
       outline: none;
     }
     input[type="range"].vas-slider::-webkit-slider-thumb {
@@ -290,25 +302,65 @@
       height: 28px;
       border-radius: 50%;
       background: #ffffff;
-      border: 3px solid #08090b;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      border: 3px solid var(--primary-blue);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
 
+    /* Overlays & Modals */
     .fixed { position: fixed; }
     .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
     .inset-x-0 { left: 0; right: 0; }
     .bottom-0 { bottom: 0; }
     .z-40 { z-index: 40; }
     .z-50 { z-index: 50; }
-    .bg-modal { background-color: rgba(0, 0, 0, 0.86); }
+    .bg-modal { background-color: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
+
+    /* Full Calendar Grid Cells */
+    .cal-day-cell {
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      border-radius: 0.85rem;
+      min-height: 68px;
+      padding: 0.4rem 0.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .cal-day-cell.selected {
+      border: 2px solid var(--primary-blue);
+      background: #eff6ff;
+    }
+    .cal-day-cell.completed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .cal-day-cell.today-ring {
+      box-shadow: inset 0 0 0 2px var(--sky-blue);
+    }
+    .note-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      border-radius: 9999px;
+      padding: 1px 6px;
+      line-height: 1.3;
+    }
 
     nav.bottom-nav {
-      background: rgba(16, 18, 24, 0.92);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: saturate(180%) blur(24px);
       -webkit-backdrop-filter: saturate(180%) blur(24px);
       border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom);
       height: calc(4.2rem + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
     }
 
     @media (min-width: 768px) {
@@ -316,6 +368,7 @@
       .md\:hidden { display: none !important; }
       .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .md\:flex-row { flex-direction: row; }
       .md\:items-center { align-items: center; }
       html, body { padding-bottom: 2rem; }
@@ -329,14 +382,15 @@
 </head>
 <body>
 
+  <!-- Top Header -->
   <header>
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-lime flex items-center justify-center shrink-0" style="width:36px;height:36px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#08090b" stroke-width="2.6">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
             <circle cx="12" cy="12" r="9" />
-            <circle cx="10" cy="9.5" r="1" fill="#08090b" />
-            <circle cx="14" cy="9.5" r="1" fill="#08090b" />
+            <circle cx="10" cy="9.5" r="1" fill="#ffffff" />
+            <circle cx="14" cy="9.5" r="1" fill="#ffffff" />
             <path d="M8 15c2-1.5 6-1.5 8 0" stroke-linecap="round" />
           </svg>
         </div>
@@ -346,26 +400,34 @@
         </div>
       </div>
 
+      <!-- Desktop Tabs -->
       <nav class="hidden md:flex items-center card-inset p-1 gap-1">
-        <button id="tab-overview" onclick="switchTab('overview')" class="px-3.5 py-1.5 text-xs font-bold bg-surface-3 text-white">Program & Levels</button>
-        <button id="tab-today" onclick="switchTab('today')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Today's Workout</button>
-        <button id="tab-notes" onclick="switchTab('notes')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Notes & Journal</button>
+        <button id="tab-overview" onclick="switchTab('overview')" class="px-3.5 py-1.5 text-xs font-bold bg-lime text-dark">Program & Weeks</button>
+        <button id="tab-today" onclick="switchTab('today')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Workout</button>
+        <button id="tab-calendar" onclick="switchTab('calendar')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Calendar</button>
+        <button id="tab-notes" onclick="switchTab('notes')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Journal</button>
         <button id="tab-analytics" onclick="switchTab('analytics')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Progress</button>
       </nav>
 
+      <!-- Action Buttons -->
       <div class="flex items-center gap-1.5">
-        <button id="unit-toggle" onclick="toggleUnit()" class="px-3 py-1.5 bg-surface-3 text-xs font-mono font-bold text-cyan">KG</button>
+        <button id="unit-toggle" onclick="toggleUnit()" class="px-3 py-1.5 bg-surface-3 text-xs font-mono font-bold text-lime">KG</button>
         <button onclick="openTimerModal()" class="px-3 py-1.5 bg-lime text-dark text-xs font-extrabold">⏱ Timer</button>
         <button onclick="openInstallModal()" class="px-2.5 py-1.5 bg-surface-3 text-xs font-bold text-slate-200" title="Install or Copy Code">📲</button>
       </div>
     </div>
   </header>
 
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-20 md:bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
   <main>
-    <!-- TAB 1: PROGRAM OVERVIEW & LEVEL SELECTOR -->
+    <!-- ========================================================= -->
+    <!-- TAB 1: PROGRAM OVERVIEW & LEVEL SELECTOR (DEFAULT LANDING)-->
+    <!-- ========================================================= -->
     <section id="view-overview" class="space-y-6">
+
+      <!-- Hero Mission Banner -->
       <div class="hero-card p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-lime text-dark">Bulletproof Knees Protocol</span>
@@ -376,22 +438,24 @@
           Patellar tendons don't heal from complete rest—they remodel through <strong>targeted heavy slow tension</strong> and <strong>isometric analgesia</strong>, spaced with <strong>48–72 hour collagen recovery windows</strong> so you can absorb explosive front-court squash lunges without flare-ups.
         </p>
 
+        <!-- 3-Pillar Explanation -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-          <div class="card-inset p-3.5">
+          <div class="card p-3.5">
             <div class="text-xs font-extrabold text-lime uppercase mb-1">1. Calm Pain First (Isometrics)</div>
             <p class="text-xs text-slate-400" style="margin:0;">45-second holds at a 60° knee angle switch off pain signals in the brain for ~45 minutes and prime the tendon before movement.</p>
           </div>
-          <div class="card-inset p-3.5">
+          <div class="card p-3.5">
             <div class="text-xs font-extrabold text-cyan uppercase mb-1">2. Rebuild Capacity (ATG / HSR)</div>
             <p class="text-xs text-slate-400" style="margin:0;">Slow 3-second lowering under controlled Knees-Over-Toes angles thickens tendon collagen fibers where squash decelerations load them most.</p>
           </div>
-          <div class="card-inset p-3.5">
+          <div class="card p-3.5">
             <div class="text-xs font-extrabold text-amber uppercase mb-1">3. Offload the Knee (Hips & Calves)</div>
             <p class="text-xs text-slate-400" style="margin:0;">Dedicated posterior chain, soleus, and groin days absorb split-step shock so your patellar tendon isn't doing all the braking.</p>
           </div>
         </div>
       </div>
 
+      <!-- STEP 1: CHOOSE YOUR REHAB & PERFORMANCE LEVEL -->
       <div class="card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -400,32 +464,24 @@
           </div>
           <span class="text-xs text-slate-400">Tap a level to update all 7 days</span>
         </div>
+
         <div id="level-selector-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
+      <!-- STEP 2: HOW YOU BUILD WEEK TO WEEK (MULTI-WEEK LOAD PROGRESSION) -->
       <div class="card p-5 space-y-4">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan">Step 2 • Week-to-Week Progression Rules</span>
-          <h3 class="text-lg font-extrabold text-white" style="margin:2px 0 0 0;">How Your Knees Get Stronger Every Week (Traffic-Light Rule)</h3>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div class="card-inset p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-sm text-white">Week 1 → Week 2: Master Tempo & Pain Control</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-soft text-emerald">VAS ≤ 3/10</span>
-            </div>
-            <p class="text-xs text-slate-400" style="margin:0;">Keep weights moderate. Focus on strict 3-second lowering phases. If morning stiffness settles within 24 hours, add <strong>+2.5 kg (5 lbs)</strong> in Week 2.</p>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan">Step 2 • Multi-Week Load Progression</span>
+            <h3 class="text-lg font-extrabold text-white" style="margin:2px 0 0 0;">Select Active Training Week (Auto-Scales Weights & Volume)</h3>
           </div>
-          <div class="card-inset p-4 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-sm text-white">Week 3 → Week 4: Deepen Range & Squash Speed</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-lime-soft text-lime">PROGRESS</span>
-            </div>
-            <p class="text-xs text-slate-400" style="margin:0;">Increase knee-over-toe travel on ATG Split Squats & Peterson Step-Ups. Use Week 4 as a 20% volume deload before advancing to the next Level.</p>
-          </div>
+          <button onclick="advanceToNextWeek()" class="px-3.5 py-2 bg-cyan-soft text-xs font-extrabold text-cyan">+ Advance to Next Week →</button>
         </div>
+
+        <div id="multiweek-selector-cards" class="grid grid-cols-1 md:grid-cols-4 gap-3"></div>
       </div>
 
+      <!-- STEP 3: 7-DAY BLUEPRINT (WHY EACH DAY EXISTS & HOW IT BUILDS) -->
       <div class="card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -434,20 +490,34 @@
           </div>
           <button onclick="switchTab('today')" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">Go to Today's Workout →</button>
         </div>
+
         <div id="overview-days-blueprint" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
+
     </section>
 
-    <!-- TAB 2: TODAY'S WORKOUT -->
+    <!-- ========================================================= -->
+    <!-- TAB 2: TODAY'S WORKOUT & EASY SET TRACKER                 -->
+    <!-- ========================================================= -->
     <section id="view-today" class="hidden space-y-5">
-      <div class="card p-3">
-        <div class="flex items-center justify-between mb-2 px-1">
-          <span class="text-xs font-bold uppercase text-slate-400">Select Training Day</span>
-          <span id="microcycle-progress-text" class="text-xs font-mono text-lime font-bold">0/7 Days Done</span>
+
+      <!-- Date & Week Navigation Strip -->
+      <div class="card p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-1.5">
+            <button onclick="shiftSelectedDate(-1)" class="px-2.5 py-1 bg-surface-3 text-xs font-bold text-white">← Prev Day</button>
+            <button onclick="jumpToToday()" class="px-3 py-1 bg-cyan-soft text-xs font-extrabold text-cyan" id="active-date-label">Today</button>
+            <button onclick="shiftSelectedDate(1)" class="px-2.5 py-1 bg-surface-3 text-xs font-bold text-white">Next Day →</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="active-week-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold bg-lime-soft text-lime">WEEK 1</span>
+            <span id="microcycle-progress-text" class="text-xs font-mono text-slate-300 font-bold">0/7 Done</span>
+          </div>
         </div>
         <div id="day-selector-strip" class="grid grid-cols-7 gap-1.5"></div>
       </div>
 
+      <!-- Clear Day Purpose & Progression Banner -->
       <div class="hero-card p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -456,29 +526,34 @@
           </div>
           <button onclick="openGuidedPlayer()" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">▶ Guided Timer Mode</button>
         </div>
+
         <h2 id="day-title" class="text-xl font-extrabold text-white" style="margin:0;">Day 1: Calm Tendon Pain & Heavy Slow Strength</h2>
+
+        <!-- Plain-English "Why Today" & "Builds Toward" Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
-          <div class="card-inset p-3">
+          <div class="card p-3">
             <div class="text-[10px] font-extrabold uppercase text-lime mb-0.5">🎯 Primary Target</div>
             <div id="day-target-text" class="text-xs text-slate-200">Patellar tendon collagen & VMO quad strength</div>
           </div>
-          <div class="card-inset p-3">
+          <div class="card p-3">
             <div class="text-[10px] font-extrabold uppercase text-cyan mb-0.5">💡 Why These Moves</div>
             <div id="day-why-text" class="text-xs text-slate-200">Isometrics numb pain first so slow squats load the tendon safely.</div>
           </div>
-          <div class="card-inset p-3">
+          <div class="card p-3">
             <div class="text-[10px] font-extrabold uppercase text-amber mb-0.5">📈 How It Builds</div>
             <div id="day-builds-text" class="text-xs text-slate-200">Sets up 48h collagen remodeling before Thursday's eccentric block.</div>
           </div>
         </div>
       </div>
 
+      <!-- Pain Check (VAS 0-10) & Quick Timer -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-8 card p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base font-extrabold text-white" style="margin:0;">Knee Pain Check (0 = No Pain, 10 = Worst)</h3>
             <span id="vas-zone-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-soft text-emerald">0–3 Safe Zone</span>
           </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="card-inset p-3.5">
               <div class="flex justify-between mb-1.5">
@@ -487,6 +562,7 @@
               </div>
               <input id="pre-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('pre', this.value)" class="w-full vas-slider" />
             </div>
+
             <div class="card-inset p-3.5 space-y-2">
               <div class="flex justify-between">
                 <label class="text-xs font-bold text-slate-400">After Workout Pain</label>
@@ -502,16 +578,18 @@
               </div>
             </div>
           </div>
+
           <div id="vas-clinical-advice" class="p-3 rounded-xl bg-emerald-soft flex items-center justify-between gap-3">
             <div id="vas-clinical-text" class="text-xs text-slate-200"><strong>Safe Zone (0–3):</strong> Pain is controlled. Complete your sets and add +2.5 kg next week if tempo feels smooth.</div>
-            <button id="flareup-swap-btn" onclick="applyFlareUpProtocol()" class="hidden shrink-0 px-3 py-1.5 bg-pink text-white text-xs font-extrabold">Switch to Pain-Relief Holds</button>
+            <button id="flareup-swap-btn" onclick="applyFlareUpProtocol()" class="hidden shrink-0 px-3 py-1.5 bg-pink text-pure-white text-xs font-extrabold" style="background:#e11d48;color:#ffffff;">Switch to Pain-Relief Holds</button>
           </div>
         </div>
 
+        <!-- Simple Countdown Timer -->
         <div class="lg:col-span-4 card p-5 flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase text-cyan">Hold & Rest Timer</span>
-            <span id="timer-mode-label" class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-3 text-slate-200">45s HOLD</span>
+            <span id="timer-mode-label" class="text-[11px] font-mono px-2 py-0.5 rounded bg-lime-soft text-lime font-bold">45s HOLD</span>
           </div>
           <div class="card-inset p-4 text-center">
             <div id="timer-display" class="font-mono text-4xl font-extrabold text-white">00:45</div>
@@ -521,14 +599,15 @@
             </div>
           </div>
           <div class="grid grid-cols-4 gap-1.5">
-            <button onclick="setTimerPreset(45, '45s HOLD')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-lime">45s</button>
+            <button onclick="setTimerPreset(45, '45s HOLD')" class="py-2 bg-lime-soft text-xs font-mono font-bold text-lime">45s</button>
             <button onclick="setTimerPreset(60, '60s REST')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-white">60s</button>
-            <button onclick="setTimerPreset(90, '90s REST')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-cyan">90s</button>
-            <button onclick="setTimerPreset(120, '2m REST')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-cyan">120s</button>
+            <button onclick="setTimerPreset(90, '90s REST')" class="py-2 bg-cyan-soft text-xs font-mono font-bold text-cyan">90s</button>
+            <button onclick="setTimerPreset(120, '2m REST')" class="py-2 bg-cyan-soft text-xs font-mono font-bold text-cyan">120s</button>
           </div>
         </div>
       </div>
 
+      <!-- Quick Warm-Up Checklist -->
       <div id="warmup-card" class="card p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b">
           <div>
@@ -540,6 +619,7 @@
         <div id="warmup-steps-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
 
+      <!-- Day 7 Recovery Check-In -->
       <div id="recovery-checkin-card" class="hidden card p-5 space-y-3">
         <h3 class="text-base font-extrabold text-white" style="margin:0;">Day 7 Recovery Check-In</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -549,6 +629,7 @@
         </div>
       </div>
 
+      <!-- Step 2: Workout Exercises Header -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
         <div>
           <h3 class="text-lg font-extrabold text-white" style="margin:0;">Step 2: Exercises & Set Logger</h3>
@@ -560,32 +641,89 @@
         </div>
       </div>
 
+      <!-- Exercises List -->
       <div id="exercises-container" class="space-y-4"></div>
 
+      <!-- Daily Session Notes -->
       <div class="card p-5 space-y-3">
-        <h3 class="text-base font-extrabold text-white" style="margin:0;">Session & Knee Symptom Notes</h3>
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white" style="margin:0;">Session & Knee Symptom Notes</h3>
+          <span id="daily-note-saved-badge" class="hidden note-dot">📝 NOTE SAVED</span>
+        </div>
         <div id="daily-note-tags-container" class="flex flex-wrap gap-2"></div>
         <textarea id="daily-session-note-input" rows="3" oninput="updateDailyNoteText(this.value)" placeholder="How did your knee feel during lunges? Did you wear a tendon strap or play squash today?" class="w-full"></textarea>
       </div>
     </section>
 
-    <!-- TAB 3: NOTES & JOURNAL -->
+    <!-- ========================================================= -->
+    <!-- TAB 3: FULL MULTI-WEEK CALENDAR VIEW                      -->
+    <!-- ========================================================= -->
+    <section id="view-calendar" class="hidden space-y-5">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan">Full Multi-Week Schedule</span>
+            <h2 id="calendar-month-title" class="text-xl font-extrabold text-white" style="margin:2px 0 0 0;">December 2026</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeCalendarMonth(-1)" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-white">← Prev</button>
+            <button onclick="jumpCalendarToToday()" class="px-3.5 py-2 bg-lime text-dark text-xs font-extrabold">Today</button>
+            <button onclick="changeCalendarMonth(1)" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-white">Next →</button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300 card-inset p-3">
+          <span class="flex items-center gap-1.5"><span style="width:10px;height:10px;border-radius:99px;background:#059669;display:inline-block;"></span> Completed</span>
+          <span class="flex items-center gap-1.5"><span class="note-dot">📝</span> Note Exists</span>
+          <span class="flex items-center gap-1.5"><span style="width:10px;height:10px;border-radius:99px;border:2px solid #0284c7;display:inline-block;"></span> Today</span>
+          <span class="text-slate-400 ml-auto">Tap any date to view or log that day</span>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold uppercase text-slate-400">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="full-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+
+      <!-- Selected Date Quick Preview Card -->
+      <div id="calendar-selected-summary" class="card p-5 space-y-3"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: NOTES & JOURNAL (WEEKLY & MONTHLY VIEWS)           -->
+    <!-- ========================================================= -->
     <section id="view-notes" class="hidden space-y-5">
       <div class="card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-extrabold text-white" style="margin:0;">Knee Rehab & Court Journal</h2>
-            <p class="text-xs text-slate-400" style="margin:0;">Track symptom triggers, court sessions, and exercise notes across the week.</p>
+            <p class="text-xs text-slate-400" style="margin:0;">Switch between Weekly and Monthly views to review notes and symptom trends.</p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="exportWorkoutData('json')" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-cyan">Backup JSON</button>
-            <button onclick="exportWorkoutData('csv')" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-lime">Export CSV</button>
+          <div class="flex items-center gap-2">
+            <div class="card-inset p-1 flex gap-1">
+              <button id="journal-mode-weekly" onclick="setJournalViewMode('weekly')" class="px-3 py-1.5 text-xs font-extrabold bg-lime text-dark">Weekly</button>
+              <button id="journal-mode-monthly" onclick="setJournalViewMode('monthly')" class="px-3 py-1.5 text-xs font-bold text-slate-300">Monthly</button>
+            </div>
+            <button onclick="exportWorkoutData('json')" class="px-3 py-2 bg-surface-3 text-xs font-bold text-lime">Backup</button>
           </div>
         </div>
+
+        <!-- Period Navigation & Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-2 card-inset p-3">
+          <button onclick="shiftJournalPeriod(-1)" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-white">← Previous</button>
+          <span id="journal-period-label" class="text-xs font-mono font-extrabold text-lime">Current Week</span>
+          <button onclick="shiftJournalPeriod(1)" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-white">Next →</button>
+        </div>
+
         <div class="flex flex-col sm:flex-row gap-3">
-          <input id="journal-search-input" type="text" oninput="renderNotesJournalView()" placeholder="Search notes or exercises..." class="flex-1" />
+          <input id="journal-search-input" type="text" oninput="renderNotesJournalView()" placeholder="Search notes, exercises, or symptoms..." class="flex-1" />
           <select id="journal-tag-filter" onchange="renderNotesJournalView()">
             <option value="ALL">All Tags</option>
+            <option value="HAS_NOTE">📝 Days With Notes Only</option>
             <option value="Court Session Today">Court Session Today</option>
             <option value="Tendon Strap Used">Tendon Strap Used</option>
             <option value="Morning Stiffness">Morning Stiffness</option>
@@ -594,10 +732,16 @@
           </select>
         </div>
       </div>
+
+      <!-- Optional Monthly Mini-Overview Grid when in Monthly Mode -->
+      <div id="journal-monthly-overview-box" class="hidden card p-4 space-y-3"></div>
+
       <div id="journal-entries-container" class="space-y-4"></div>
     </section>
 
-    <!-- TAB 4: PROGRESS & ANALYTICS -->
+    <!-- ========================================================= -->
+    <!-- TAB 5: PROGRESS & ANALYTICS                               -->
+    <!-- ========================================================= -->
     <section id="view-analytics" class="hidden space-y-5">
       <div class="card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -632,14 +776,16 @@
     </section>
   </main>
 
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav grid grid-cols-4 px-1">
-    <button id="mob-tab-overview" onclick="switchTab('overview')" class="flex flex-col items-center justify-center text-lime font-extrabold"><span class="text-xs">Overview</span></button>
-    <button id="mob-tab-today" onclick="switchTab('today')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-xs">Workout</span></button>
-    <button id="mob-tab-notes" onclick="switchTab('notes')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-xs">Journal</span></button>
-    <button id="mob-tab-analytics" onclick="switchTab('analytics')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-xs">Progress</span></button>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav grid grid-cols-5 px-1">
+    <button id="mob-tab-overview" onclick="switchTab('overview')" class="flex flex-col items-center justify-center text-lime font-extrabold"><span class="text-[11px]">Program</span></button>
+    <button id="mob-tab-today" onclick="switchTab('today')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-[11px]">Workout</span></button>
+    <button id="mob-tab-calendar" onclick="switchTab('calendar')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-[11px]">Calendar</span></button>
+    <button id="mob-tab-notes" onclick="switchTab('notes')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-[11px]">Journal</span></button>
+    <button id="mob-tab-analytics" onclick="switchTab('analytics')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-[11px]">Progress</span></button>
   </nav>
 
-  <!-- Modals -->
+  <!-- Add Exercise Modal -->
   <div id="add-exercise-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
     <div class="card max-w-md w-full p-6 space-y-4">
       <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold text-white" style="margin:0;">Add Custom Exercise</h3><button onclick="closeAddExerciseModal()" class="text-slate-400 px-2">✕</button></div>
@@ -656,6 +802,7 @@
     </div>
   </div>
 
+  <!-- Timer Modal -->
   <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
     <div class="card max-w-sm w-full p-6 text-center space-y-4">
       <div class="flex justify-between items-center"><span class="text-xs font-extrabold text-cyan">HOLD & REST TIMER</span><button onclick="closeTimerModal()" class="text-slate-400 px-2">✕</button></div>
@@ -665,13 +812,14 @@
         <button onclick="resetTimer()" class="px-4 py-2.5 bg-surface-3 text-white text-xs font-bold">Reset</button>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <button onclick="setTimerPreset(45, '45s HOLD')" class="py-2 card-inset text-xs font-mono text-lime font-bold">45s Hold</button>
-        <button onclick="setTimerPreset(90, '90s REST')" class="py-2 card-inset text-xs font-mono text-cyan font-bold">90s Rest</button>
+        <button onclick="setTimerPreset(45, '45s HOLD')" class="py-2 bg-lime-soft text-xs font-mono text-lime font-bold">45s Hold</button>
+        <button onclick="setTimerPreset(90, '90s REST')" class="py-2 bg-cyan-soft text-xs font-mono text-cyan font-bold">90s Rest</button>
         <button onclick="setTimerPreset(120, '2m REST')" class="py-2 card-inset text-xs font-mono text-white font-bold">120s Rest</button>
       </div>
     </div>
   </div>
 
+  <!-- Install / Copy Code Modal -->
   <div id="install-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
     <div class="card max-w-md w-full p-6 space-y-4">
       <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold text-white" style="margin:0;">Save App to iPhone</h3><button onclick="closeInstallModal()" class="text-slate-400 px-2">✕</button></div>
@@ -680,7 +828,8 @@
     </div>
   </div>
 
-  <div id="guided-player-modal" class="hidden fixed inset-0 z-50 bg-modal flex flex-col justify-between p-5" style="background:#08090b;">
+  <!-- Guided Workout Player Modal -->
+  <div id="guided-player-modal" class="hidden fixed inset-0 z-50 flex flex-col justify-between p-5" style="background:#f1f5fb;">
     <div class="max-w-lg w-full mx-auto space-y-3">
       <div class="flex items-center justify-between">
         <span id="player-step-counter" class="text-xs font-mono font-bold text-lime">STEP 1 OF 5</span>
@@ -689,13 +838,13 @@
       <div id="player-progress-segments" class="grid gap-1.5"></div>
     </div>
     <div class="max-w-lg w-full mx-auto text-center space-y-3">
-      <span id="player-phase-badge" class="px-3 py-1 rounded-full bg-surface-3 text-xs font-bold text-cyan">WARM-UP</span>
+      <span id="player-phase-badge" class="px-3 py-1 rounded-full bg-cyan-soft text-xs font-bold text-cyan">WARM-UP</span>
       <h2 id="player-move-title" class="text-2xl font-extrabold text-white" style="margin:0;">Spanish Squat Hold</h2>
       <p id="player-move-prescription" class="font-mono text-sm font-bold text-lime" style="margin:0;">4 Sets × 45s Hold</p>
       <div class="mx-auto flex items-center justify-center" style="width:190px;height:190px;position:relative;">
         <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg);">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#252932" stroke-width="8" />
-          <circle id="player-ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#a4ff00" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" />
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#dbeafe" stroke-width="8" />
+          <circle id="player-ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" />
         </svg>
         <div id="player-timer-readout" class="font-mono text-4xl font-extrabold text-white" style="position:absolute;">00:45</div>
       </div>
@@ -704,13 +853,48 @@
     <div class="max-w-lg w-full mx-auto grid grid-cols-3 gap-2">
       <button onclick="prevGuidedStep()" class="py-3 bg-surface-3 text-white font-bold text-xs">← Prev</button>
       <button id="player-play-btn" onclick="toggleGuidedTimer()" class="py-3 bg-lime text-dark font-extrabold text-xs">Start Timer</button>
-      <button onclick="completeAndNextGuidedStep()" class="py-3 bg-surface-3 text-lime font-extrabold text-xs">Done / Next →</button>
+      <button onclick="completeAndNextGuidedStep()" class="py-3 bg-cyan-soft text-lime font-extrabold text-xs">Done / Next →</button>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'squash_tendon_pro_v4';
+    const STORAGE_KEY = 'squash_tendon_pro_v5';
     const QUICK_NOTE_TAGS = ['Court Session Today', 'Tendon Strap Used', 'Morning Stiffness', 'Flare-Up', 'Felt Springy'];
+
+    const WEEK_BLOCKS = {
+      1: {
+        week: 1,
+        badge: 'WEEK 1 • BASELINE',
+        title: 'Week 1: Tendon Adaptation',
+        desc: 'Establish strict 3s lowering tempo & keep post-session pain ≤ 3/10.',
+        loadDeltaKg: 0,
+        volMult: 1.0
+      },
+      2: {
+        week: 2,
+        badge: 'WEEK 2 • +2.5 KG',
+        title: 'Week 2: Collagen Load Build',
+        desc: 'Adds +2.5 kg (+5 lbs) to weighted tendon exercises if stiffness settles.',
+        loadDeltaKg: 2.5,
+        volMult: 1.0
+      },
+      3: {
+        week: 3,
+        badge: 'WEEK 3 • +5.0 KG',
+        title: 'Week 3: Peak Strength & Depth',
+        desc: 'Adds +5.0 kg (+10 lbs) & deeper knee-over-toe travel for squash lunges.',
+        loadDeltaKg: 5.0,
+        volMult: 1.0
+      },
+      4: {
+        week: 4,
+        badge: 'WEEK 4 • DELOAD',
+        title: 'Week 4: Supercompensation Deload',
+        desc: 'Reduces volume by ~20% so collagen remodeling peaks before leveling up.',
+        loadDeltaKg: 2.5,
+        volMult: 0.8
+      }
+    };
 
     const REHAB_LEVELS = {
       1: {
@@ -1135,58 +1319,178 @@
 
     let appState = {
       level: 1,
+      programWeek: 1,
       unit: 'kg',
-      selectedDayIndex: 0,
-      days: JSON.parse(JSON.stringify(BASE_PROGRAM))
+      selectedDateStr: '',
+      calendarMonthStr: '',
+      journalMode: 'weekly',
+      journalAnchorDateStr: '',
+      logsByDate: {}
     };
 
     let timerState = { duration: 45, remaining: 45, label: '45s HOLD', running: false, intervalId: null };
     let guidedState = { steps: [], currentIndex: 0, duration: 45, remaining: 45, running: false, intervalId: null };
 
+    function toDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = (str || toDateStr(new Date())).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
+    }
+
+    function addDaysToDateStr(str, delta) {
+      const dt = parseDateStr(str);
+      dt.setDate(dt.getDate() + delta);
+      return toDateStr(dt);
+    }
+
+    function getMondayOfWeek(dateStr) {
+      const dt = parseDateStr(dateStr);
+      const day = dt.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setDate(dt.getDate() + diff);
+      return toDateStr(dt);
+    }
+
+    function getDayIndexForDate(dateStr) {
+      const dt = parseDateStr(dateStr);
+      const jsDay = dt.getDay();
+      return jsDay === 0 ? 6 : jsDay - 1;
+    }
+
+    function formatHumanDate(dateStr) {
+      const dt = parseDateStr(dateStr);
+      return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    function buildDayTemplateForDate(dateStr) {
+      const idx = getDayIndexForDate(dateStr);
+      const clone = JSON.parse(JSON.stringify(BASE_PROGRAM[idx]));
+      const lvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
+      const wk = WEEK_BLOCKS[appState.programWeek] || WEEK_BLOCKS[1];
+
+      clone.dateStr = dateStr;
+      clone.programWeek = appState.programWeek;
+      clone.exercises.forEach(ex => {
+        ex.sets.forEach(s => {
+          if (s.weight > 0) {
+            const scaled = (s.weight * lvl.weightMult) + wk.loadDeltaKg;
+            s.weight = Math.max(0, Math.round(scaled * 2) / 2);
+          }
+          if (ex.type === 'isometric' && ex.kneeDominant && s.target >= 30) {
+            s.target = Math.round((s.target + lvl.isoBonus) * wk.volMult);
+          } else if (ex.type === 'reps') {
+            s.target = Math.max(4, Math.round(s.target * wk.volMult));
+          }
+        });
+      });
+      return clone;
+    }
+
+    function getOrCreateDayLog(dateStr) {
+      if (!appState.logsByDate[dateStr]) {
+        appState.logsByDate[dateStr] = buildDayTemplateForDate(dateStr);
+      }
+      return appState.logsByDate[dateStr];
+    }
+
+    function getCurrentDayLog() {
+      return getOrCreateDayLog(appState.selectedDateStr);
+    }
+
+    function dayHasNotes(dayLog) {
+      if (!dayLog) return false;
+      const hasDaily = Boolean((dayLog.dailyNote || '').trim());
+      const hasTags = Array.isArray(dayLog.noteTags) && dayLog.noteTags.length > 0;
+      const hasExNotes = Array.isArray(dayLog.exercises) && dayLog.exercises.some(ex => Boolean((ex.userNote || '').trim()));
+      return hasDaily || hasTags || hasExNotes;
+    }
+
     function loadState() {
+      const todayStr = toDateStr(new Date());
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.days) && parsed.days.length === 7) {
-            appState = parsed;
-            if (!appState.level) appState.level = 1;
+          if (parsed && typeof parsed === 'object') {
+            appState = { ...appState, ...parsed };
           }
         }
       } catch (e) {}
+
+      if (!appState.level) appState.level = 1;
+      if (!appState.programWeek) appState.programWeek = 1;
+      if (!appState.selectedDateStr) appState.selectedDateStr = todayStr;
+      if (!appState.calendarMonthStr) appState.calendarMonthStr = appState.selectedDateStr.slice(0, 7);
+      if (!appState.journalAnchorDateStr) appState.journalAnchorDateStr = appState.selectedDateStr;
+      if (!appState.logsByDate) appState.logsByDate = {};
+
+      const monStr = getMondayOfWeek(appState.selectedDateStr);
+      for (let i = 0; i < 7; i++) {
+        getOrCreateDayLog(addDaysToDateStr(monStr, i));
+      }
     }
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
     }
 
-    function selectRehabLevel(levelId) {
-      const lvl = REHAB_LEVELS[levelId];
-      if (!lvl) return;
-      appState.level = levelId;
+    function selectProgramWeek(weekNum) {
+      const wk = WEEK_BLOCKS[weekNum];
+      if (!wk) return;
+      appState.programWeek = weekNum;
+      const lvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
 
-      appState.days.forEach((day, dIdx) => {
-        const baseDay = BASE_PROGRAM[dIdx];
-        if (!baseDay) return;
+      const monStr = getMondayOfWeek(appState.selectedDateStr);
+      for (let i = 0; i < 7; i++) {
+        const dStr = addDaysToDateStr(monStr, i);
+        const day = getOrCreateDayLog(dStr);
+        const baseDay = BASE_PROGRAM[i];
+        day.programWeek = weekNum;
         day.exercises.forEach((ex, eIdx) => {
           const baseEx = baseDay.exercises[eIdx];
           if (!baseEx) return;
           ex.sets.forEach((s, sIdx) => {
+            if (s.completed) return;
             const baseSet = baseEx.sets[sIdx] || baseEx.sets[0];
             if (!baseSet) return;
             if (baseSet.weight > 0) {
-              s.weight = Math.round((baseSet.weight * lvl.weightMult) * 2) / 2;
+              s.weight = Math.max(0, Math.round(((baseSet.weight * lvl.weightMult) + wk.loadDeltaKg) * 2) / 2);
             }
             if (ex.type === 'isometric' && ex.kneeDominant && baseSet.target >= 30) {
-              s.target = baseSet.target + lvl.isoBonus;
+              s.target = Math.round((baseSet.target + lvl.isoBonus) * wk.volMult);
+            } else if (ex.type === 'reps') {
+              s.target = Math.max(4, Math.round(baseSet.target * wk.volMult));
             }
           });
         });
-      });
+      }
 
       saveState();
       renderAll();
-      showToast(`Switched to ${lvl.name}. Loads & targets updated!`, 'success');
+      showToast(`Loaded ${wk.title} (+${formatWeight(wk.loadDeltaKg)} ${appState.unit})`);
+    }
+
+    function advanceToNextWeek() {
+      const nextWk = appState.programWeek >= 4 ? 1 : appState.programWeek + 1;
+      const nextMonday = addDaysToDateStr(getMondayOfWeek(appState.selectedDateStr), 7);
+      appState.selectedDateStr = nextMonday;
+      appState.calendarMonthStr = nextMonday.slice(0, 7);
+      selectProgramWeek(nextWk);
+      switchTab('today');
+    }
+
+    function selectRehabLevel(levelId) {
+      const lvl = REHAB_LEVELS[levelId];
+      if (!lvl) return;
+      appState.level = levelId;
+      selectProgramWeek(appState.programWeek);
+      showToast(`Switched to ${lvl.name}.`);
     }
 
     function toggleUnit() {
@@ -1205,12 +1509,12 @@
     }
 
     function switchTab(tabName) {
-      ['overview', 'today', 'notes', 'analytics'].forEach(t => {
+      ['overview', 'today', 'calendar', 'notes', 'analytics'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
         const btn = document.getElementById(`tab-${t}`);
         if (btn) {
           btn.className = t === tabName
-            ? 'px-3.5 py-1.5 text-xs font-bold bg-surface-3 text-white'
+            ? 'px-3.5 py-1.5 text-xs font-bold bg-lime text-dark'
             : 'px-3.5 py-1.5 text-xs font-bold text-slate-400';
         }
         const mob = document.getElementById(`mob-tab-${t}`);
@@ -1222,6 +1526,7 @@
       });
       if (tabName === 'overview') renderOverviewPage();
       if (tabName === 'today') renderTodayView();
+      if (tabName === 'calendar') renderFullCalendarView();
       if (tabName === 'notes') renderNotesJournalView();
       if (tabName === 'analytics') renderAnalyticsView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1229,7 +1534,8 @@
 
     function renderOverviewPage() {
       const currentLvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
-      document.getElementById('header-level-subtitle').textContent = currentLvl.name;
+      const currentWk = WEEK_BLOCKS[appState.programWeek] || WEEK_BLOCKS[1];
+      document.getElementById('header-level-subtitle').textContent = `${currentLvl.name} • Week ${currentWk.week}`;
 
       document.getElementById('level-selector-cards').innerHTML = Object.values(REHAB_LEVELS).map(lvl => {
         const isSelected = appState.level === lvl.id;
@@ -1250,41 +1556,88 @@
         `;
       }).join('');
 
-      document.getElementById('overview-days-blueprint').innerHTML = appState.days.map((d, idx) => `
-        <div class="card-inset p-4 flex flex-col justify-between space-y-3">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-cyan-soft text-cyan">DAY ${d.dayNumber} • ${d.shortName.toUpperCase()}</span>
-              <span class="text-xs font-mono ${d.completed ? 'text-emerald font-bold' : 'text-slate-400'}">${d.completed ? '✓ Completed' : `${d.exercises.length} Moves`}</span>
+      document.getElementById('multiweek-selector-cards').innerHTML = Object.values(WEEK_BLOCKS).map(wk => {
+        const isSel = appState.programWeek === wk.week;
+        return `
+          <button onclick="selectProgramWeek(${wk.week})"
+            style="border-radius:1rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between;"
+            class="p-3.5 transition ${isSel ? 'bg-cyan-soft' : 'card-inset'}">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold ${isSel ? 'bg-lime text-dark' : 'bg-surface-3 text-cyan'}">${wk.badge}</span>
+                ${isSel ? '<span class="text-[11px] font-extrabold text-cyan">✓ ACTIVE</span>' : ''}
+              </div>
+              <div class="text-sm font-extrabold text-white">${wk.title}</div>
+              <p class="text-xs text-slate-400" style="margin:0;">${wk.desc}</p>
             </div>
-            <h4 class="text-base font-extrabold text-white" style="margin:0;">${d.title}</h4>
-            <div class="text-xs text-slate-300"><strong class="text-lime">Targets:</strong> ${d.target}</div>
-            <div class="text-xs text-slate-400"><strong class="text-cyan">Why:</strong> ${d.why}</div>
-            <div class="text-xs text-slate-400"><strong class="text-amber">How it builds:</strong> ${d.buildsInto}</div>
-          </div>
-          <button onclick="selectDay(${idx}); switchTab('today');" class="w-full py-2.5 bg-surface-3 text-xs font-extrabold text-white">
-            Start Day ${d.dayNumber} Workout →
           </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      const monStr = getMondayOfWeek(appState.selectedDateStr);
+      document.getElementById('overview-days-blueprint').innerHTML = BASE_PROGRAM.map((baseD, idx) => {
+        const dStr = addDaysToDateStr(monStr, idx);
+        const logged = getOrCreateDayLog(dStr);
+        const hasNote = dayHasNotes(logged);
+        return `
+          <div class="card-inset p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-cyan-soft text-cyan">DAY ${baseD.dayNumber} • ${formatHumanDate(dStr)}</span>
+                <div class="flex items-center gap-1.5">
+                  ${hasNote ? '<span class="note-dot">📝 NOTE</span>' : ''}
+                  <span class="text-xs font-mono ${logged.completed ? 'text-emerald font-bold' : 'text-slate-400'}">${logged.completed ? '✓ Done' : `${logged.exercises.length} Moves`}</span>
+                </div>
+              </div>
+              <h4 class="text-base font-extrabold text-white" style="margin:0;">${logged.title}</h4>
+              <div class="text-xs text-slate-300"><strong class="text-lime">Targets:</strong> ${logged.target}</div>
+              <div class="text-xs text-slate-400"><strong class="text-cyan">Why:</strong> ${logged.why}</div>
+              <div class="text-xs text-slate-400"><strong class="text-amber">How it builds:</strong> ${logged.buildsInto}</div>
+            </div>
+            <button onclick="openDateWorkout('${dStr}')" class="w-full py-2.5 bg-lime text-dark text-xs font-extrabold">
+              Open ${formatHumanDate(dStr)} Workout →
+            </button>
+          </div>
+        `;
+      }).join('');
     }
 
-    function selectDay(idx) {
-      appState.selectedDayIndex = idx;
+    function openDateWorkout(dateStr) {
+      appState.selectedDateStr = dateStr;
+      appState.calendarMonthStr = dateStr.slice(0, 7);
+      getOrCreateDayLog(dateStr);
+      saveState();
+      switchTab('today');
+    }
+
+    function shiftSelectedDate(deltaDays) {
+      const nextStr = addDaysToDateStr(appState.selectedDateStr, deltaDays);
+      appState.selectedDateStr = nextStr;
+      appState.calendarMonthStr = nextStr.slice(0, 7);
+      getOrCreateDayLog(nextStr);
+      saveState();
+      renderTodayView();
+    }
+
+    function jumpToToday() {
+      const todayStr = toDateStr(new Date());
+      appState.selectedDateStr = todayStr;
+      appState.calendarMonthStr = todayStr.slice(0, 7);
+      getOrCreateDayLog(todayStr);
       saveState();
       renderTodayView();
     }
 
     function toggleDayComplete() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       day.completed = !day.completed;
       saveState();
       renderTodayView();
-      showToast(day.completed ? `Day ${day.dayNumber} completed!` : `Day ${day.dayNumber} reopened.`, 'success');
+      showToast(day.completed ? `${formatHumanDate(day.dateStr)} completed!` : `Reopened ${formatHumanDate(day.dateStr)}.`);
     }
 
     function updateVasScore(which, val) {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       const num = parseInt(val, 10) || 0;
       if (which === 'pre') day.preVas = num; else day.postVas = num;
       saveState();
@@ -1292,13 +1645,13 @@
     }
 
     function set24hResponse(settled) {
-      appState.days[appState.selectedDayIndex].settled24h = settled;
+      getCurrentDayLog().settled24h = settled;
       saveState();
       renderTodayView();
     }
 
     function applyFlareUpProtocol() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       day.exercises.forEach(ex => {
         if (ex.kneeDominant && ex.type !== 'isometric') {
           ex.type = 'isometric';
@@ -1309,28 +1662,49 @@
       });
       saveState();
       renderTodayView();
-      showToast('Converted dynamic knee sets to 45s Pain-Relief Isometric Holds.', 'warning');
+      showToast('Converted dynamic knee sets to 45s Pain-Relief Isometric Holds.');
     }
 
     function renderDaySelectorStrip() {
       const strip = document.getElementById('day-selector-strip');
-      strip.innerHTML = appState.days.map((d, idx) => {
-        const isSel = idx === appState.selectedDayIndex;
+      const todayStr = toDateStr(new Date());
+      const monStr = getMondayOfWeek(appState.selectedDateStr);
+      let completedWeekCount = 0;
+
+      const cells = [];
+      for (let i = 0; i < 7; i++) {
+        const dStr = addDaysToDateStr(monStr, i);
+        const dLog = getOrCreateDayLog(dStr);
+        if (dLog.completed) completedWeekCount++;
+        const isSel = dStr === appState.selectedDateStr;
+        const hasNote = dayHasNotes(dLog);
+        const dayNumOfMonth = parseDateStr(dStr).getDate();
+
         const cls = isSel
           ? 'bg-lime text-dark font-extrabold'
-          : (d.completed ? 'bg-emerald-soft text-emerald font-bold' : 'card-inset text-slate-300');
-        return `
-          <button onclick="selectDay(${idx})" class="py-2 px-1 rounded-xl text-center text-xs ${cls}">
-            <div>${d.shortName}</div>
-            <div class="text-[10px] font-mono">${d.completed ? '✓' : 'D' + d.dayNumber}</div>
+          : (dLog.completed ? 'bg-emerald-soft text-emerald font-bold' : 'card-inset text-slate-300');
+
+        cells.push(`
+          <button onclick="openDateWorkout('${dStr}')" class="py-2 px-1 rounded-xl text-center text-xs ${cls}" style="position:relative;">
+            <div class="flex items-center justify-center gap-0.5">
+              <span>${dLog.shortName}</span>
+              ${hasNote ? `<span style="width:6px;height:6px;border-radius:99px;background:${isSel ? '#ffffff' : '#0284c7'};display:inline-block;" title="Has Notes"></span>` : ''}
+            </div>
+            <div class="text-[10px] font-mono">${dLog.completed ? '✓ ' + dayNumOfMonth : dayNumOfMonth}</div>
           </button>
-        `;
-      }).join('');
-      document.getElementById('microcycle-progress-text').textContent = `${appState.days.filter(d => d.completed).length}/7 Days Done`;
+        `);
+      }
+
+      strip.innerHTML = cells.join('');
+      document.getElementById('active-date-label').textContent = appState.selectedDateStr === todayStr
+        ? `Today (${formatHumanDate(todayStr)})`
+        : formatHumanDate(appState.selectedDateStr);
+      document.getElementById('active-week-pill').textContent = `WEEK ${appState.programWeek}`;
+      document.getElementById('microcycle-progress-text').textContent = `${completedWeekCount}/7 Done`;
     }
 
     function renderVasMonitor() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       const peak = Math.max(day.preVas, day.postVas);
       document.getElementById('pre-vas-slider').value = day.preVas;
       document.getElementById('post-vas-slider').value = day.postVas;
@@ -1371,14 +1745,14 @@
     }
 
     function renderTodayView() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       const currentLvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
 
       renderDaySelectorStrip();
       renderVasMonitor();
 
-      document.getElementById('day-badge').textContent = `DAY ${day.dayNumber} • ${day.shortName.toUpperCase()}`;
-      document.getElementById('day-level-badge').textContent = currentLvl.badge;
+      document.getElementById('day-badge').textContent = `DAY ${day.dayNumber} • ${formatHumanDate(day.dateStr).toUpperCase()}`;
+      document.getElementById('day-level-badge').textContent = `${currentLvl.badge} • WK ${day.programWeek || appState.programWeek}`;
       document.getElementById('day-title').textContent = day.title;
       document.getElementById('day-target-text').textContent = day.target;
       document.getElementById('day-why-text').textContent = day.why;
@@ -1400,6 +1774,7 @@
       document.getElementById('exercises-container').innerHTML = day.exercises.map((ex, exIdx) => {
         const isIso = ex.type === 'isometric';
         const doneCount = ex.sets.filter(s => s.completed).length;
+        const hasExNote = Boolean((ex.userNote || '').trim());
 
         return `
           <div class="card p-4 sm:p-5 space-y-3">
@@ -1415,7 +1790,9 @@
               </div>
               <div class="flex items-center gap-1.5">
                 ${isIso ? `<button onclick="startQuickIsoTimer(${ex.sets[0]?.target || 45})" class="px-3 py-1.5 bg-lime text-dark text-xs font-mono font-extrabold">⏱ ${ex.sets[0]?.target || 45}s</button>` : ''}
-                <button onclick="toggleExerciseNoteDrawer('${ex.id}')" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-cyan">Note</button>
+                <button onclick="toggleExerciseNoteDrawer('${ex.id}')" class="px-3 py-1.5 ${hasExNote ? 'bg-cyan-soft text-cyan' : 'bg-surface-3 text-slate-200'} text-xs font-bold">
+                  ${hasExNote ? '📝 Note' : '+ Note'}
+                </button>
                 <button onclick="removeExercise(${exIdx})" class="px-2.5 py-1.5 text-slate-400 text-xs" title="Remove">✕</button>
               </div>
             </div>
@@ -1426,7 +1803,7 @@
               <div><strong class="text-amber">📋 How to perform:</strong> <span class="text-slate-300">${ex.howToDoIt || ex.cue || ''}</span></div>
             </div>
 
-            <div id="ex-note-drawer-${ex.id}" class="${ex.userNote ? '' : 'hidden'}">
+            <div id="ex-note-drawer-${ex.id}" class="${hasExNote ? '' : 'hidden'}">
               <input type="text" value="${(ex.userNote || '').replace(/"/g, '&quot;')}" oninput="updateExerciseNote(${exIdx}, this.value)" placeholder="Add personal cue (e.g., slant board angle, strap feel)..." class="w-full" />
             </div>
 
@@ -1465,7 +1842,7 @@
             </div>
 
             <div class="flex items-center justify-between pt-1">
-              <button onclick="addSet(${exIdx})" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-cyan">+ Add Set</button>
+              <button onclick="addSet(${exIdx})" class="px-3 py-1.5 bg-cyan-soft text-xs font-bold text-cyan">+ Add Set</button>
               <span class="text-xs font-mono text-slate-400">${doneCount} of ${ex.sets.length} sets logged</span>
             </div>
           </div>
@@ -1488,14 +1865,14 @@
     }
 
     function toggleWarmupStep(idx) {
-      const d = appState.days[appState.selectedDayIndex];
+      const d = getCurrentDayLog();
       d.warmup.steps[idx].done = !d.warmup.steps[idx].done;
       saveState();
       renderTodayView();
     }
 
     function toggleAllWarmup() {
-      const d = appState.days[appState.selectedDayIndex];
+      const d = getCurrentDayLog();
       const all = d.warmup.steps.every(s => s.done);
       d.warmup.steps.forEach(s => s.done = !all);
       saveState();
@@ -1503,29 +1880,44 @@
     }
 
     function renderDailyNotesCard() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       if (!Array.isArray(day.noteTags)) day.noteTags = [];
       document.getElementById('daily-note-tags-container').innerHTML = QUICK_NOTE_TAGS.map(tag => {
         const active = day.noteTags.includes(tag);
         return `<button onclick="toggleDailyNoteTag('${tag}')" class="px-3 py-1.5 text-xs font-bold ${active ? 'bg-lime-soft text-lime' : 'card-inset text-slate-400'}">${active ? '✓ ' : '+ '}${tag}</button>`;
       }).join('');
       document.getElementById('daily-session-note-input').value = day.dailyNote || '';
+      const badge = document.getElementById('daily-note-saved-badge');
+      if (badge) badge.classList.toggle('hidden', !dayHasNotes(day));
     }
 
     function toggleDailyNoteTag(tag) {
-      const d = appState.days[appState.selectedDayIndex];
+      const d = getCurrentDayLog();
       const i = d.noteTags.indexOf(tag);
       if (i >= 0) d.noteTags.splice(i, 1); else d.noteTags.push(tag);
       saveState();
       renderDailyNotesCard();
+      renderDaySelectorStrip();
     }
 
-    function updateDailyNoteText(val) { appState.days[appState.selectedDayIndex].dailyNote = val; saveState(); }
+    function updateDailyNoteText(val) {
+      const d = getCurrentDayLog();
+      d.dailyNote = val;
+      saveState();
+      const badge = document.getElementById('daily-note-saved-badge');
+      if (badge) badge.classList.toggle('hidden', !dayHasNotes(d));
+      renderDaySelectorStrip();
+    }
+
     function toggleExerciseNoteDrawer(id) { document.getElementById(`ex-note-drawer-${id}`)?.classList.toggle('hidden'); }
-    function updateExerciseNote(idx, val) { appState.days[appState.selectedDayIndex].exercises[idx].userNote = val; saveState(); }
+    function updateExerciseNote(idx, val) {
+      getCurrentDayLog().exercises[idx].userNote = val;
+      saveState();
+      renderDaySelectorStrip();
+    }
 
     function updateSetField(exIdx, sIdx, field, raw) {
-      const s = appState.days[appState.selectedDayIndex].exercises[exIdx].sets[sIdx];
+      const s = getCurrentDayLog().exercises[exIdx].sets[sIdx];
       if (field === 'weight') s.weight = parseInputWeightToKg(raw);
       else if (field === 'target') s.target = Math.max(1, parseInt(raw, 10) || 1);
       else if (field === 'pain') s.pain = Math.min(10, Math.max(0, parseInt(raw, 10) || 0));
@@ -1534,7 +1926,7 @@
     }
 
     function toggleSetComplete(exIdx, sIdx) {
-      const ex = appState.days[appState.selectedDayIndex].exercises[exIdx];
+      const ex = getCurrentDayLog().exercises[exIdx];
       ex.sets[sIdx].completed = !ex.sets[sIdx].completed;
       saveState();
       renderTodayView();
@@ -1544,7 +1936,7 @@
     }
 
     function addSet(exIdx) {
-      const sets = appState.days[appState.selectedDayIndex].exercises[exIdx].sets;
+      const sets = getCurrentDayLog().exercises[exIdx].sets;
       const last = sets[sets.length - 1] || { weight: 10, target: 8, pain: 1 };
       sets.push({ id: 's' + Date.now(), weight: last.weight, target: last.target, pain: last.pain, completed: false });
       saveState();
@@ -1552,13 +1944,13 @@
     }
 
     function removeExercise(exIdx) {
-      appState.days[appState.selectedDayIndex].exercises.splice(exIdx, 1);
+      getCurrentDayLog().exercises.splice(exIdx, 1);
       saveState();
       renderTodayView();
     }
 
     function updateRecoveryMetric(m, v) {
-      appState.days[appState.selectedDayIndex].recovery[m] = parseFloat(v) || 0;
+      getCurrentDayLog().recovery[m] = parseFloat(v) || 0;
       saveState();
     }
 
@@ -1574,7 +1966,7 @@
       const cue = document.getElementById('new-ex-cue').value.trim() || 'Move with smooth, controlled tempo.';
       if (!name) return;
 
-      appState.days[appState.selectedDayIndex].exercises.push({
+      getCurrentDayLog().exercises.push({
         id: 'c-' + Date.now(),
         name,
         method: type === 'isometric' ? 'ISOMETRIC HOLD' : 'KNEES-OVER-TOES',
@@ -1595,31 +1987,232 @@
       saveState();
       closeAddExerciseModal();
       renderTodayView();
-      showToast(`Added "${name}" to workout.`, 'success');
+      showToast(`Added "${name}" to workout.`);
+    }
+
+    function changeCalendarMonth(deltaMonths) {
+      const [y, m] = appState.calendarMonthStr.split('-').map(Number);
+      const dt = new Date(y, (m - 1) + deltaMonths, 1);
+      appState.calendarMonthStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      saveState();
+      renderFullCalendarView();
+    }
+
+    function jumpCalendarToToday() {
+      const todayStr = toDateStr(new Date());
+      appState.selectedDateStr = todayStr;
+      appState.calendarMonthStr = todayStr.slice(0, 7);
+      getOrCreateDayLog(todayStr);
+      saveState();
+      renderFullCalendarView();
+    }
+
+    function selectCalendarDate(dateStr) {
+      appState.selectedDateStr = dateStr;
+      getOrCreateDayLog(dateStr);
+      saveState();
+      renderFullCalendarView();
+    }
+
+    function renderFullCalendarView() {
+      const [y, m] = appState.calendarMonthStr.split('-').map(Number);
+      const firstOfMonth = new Date(y, m - 1, 1);
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const startOffset = (firstOfMonth.getDay() + 6) % 7;
+      const todayStr = toDateStr(new Date());
+
+      document.getElementById('calendar-month-title').textContent = firstOfMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const cells = [];
+      for (let b = 0; b < startOffset; b++) {
+        cells.push(`<div style="min-height:68px;"></div>`);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const savedLog = appState.logsByDate[dStr];
+        const dayIdx = getDayIndexForDate(dStr);
+        const dayNum = dayIdx + 1;
+        const isSel = dStr === appState.selectedDateStr;
+        const isToday = dStr === todayStr;
+        const isDone = savedLog?.completed;
+        const hasNote = dayHasNotes(savedLog);
+        const painColor = savedLog
+          ? (Math.max(savedLog.preVas, savedLog.postVas) <= 3 ? '#059669' : '#d97706')
+          : '#cbd5e1';
+
+        cells.push(`
+          <button onclick="selectCalendarDate('${dStr}')"
+            class="cal-day-cell ${isSel ? 'selected' : ''} ${isDone ? 'completed' : ''} ${isToday ? 'today-ring' : ''}">
+            <div class="w-full flex items-center justify-between px-0.5">
+              <span class="font-mono text-xs font-extrabold ${isSel ? 'text-lime' : 'text-white'}">${d}</span>
+              ${hasNote ? '<span class="note-dot" title="Note Saved">📝</span>' : `<span style="width:6px;height:6px;border-radius:99px;background:${painColor};"></span>`}
+            </div>
+            <div class="text-[10px] font-mono ${isDone ? 'text-emerald font-bold' : 'text-slate-400'}">
+              ${isDone ? '✓ D' + dayNum : 'D' + dayNum}
+            </div>
+          </button>
+        `);
+      }
+
+      document.getElementById('full-calendar-grid').innerHTML = cells.join('');
+
+      const selLog = getCurrentDayLog();
+      const hasNote = dayHasNotes(selLog);
+      const exNotes = selLog.exercises.filter(ex => (ex.userNote || '').trim());
+
+      document.getElementById('calendar-selected-summary').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-lime text-dark">${formatHumanDate(selLog.dateStr)}</span>
+              <span class="text-xs font-mono text-cyan font-bold">${selLog.completed ? '✓ Completed' : 'Scheduled'}</span>
+              ${hasNote ? '<span class="note-dot">📝 NOTE EXISTS</span>' : ''}
+            </div>
+            <h3 class="text-base font-extrabold text-white" style="margin:6px 0 0 0;">${selLog.title}</h3>
+          </div>
+          <button onclick="switchTab('today')" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">Log / Edit Workout →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="card-inset p-3">
+            <strong class="text-cyan block mb-1">Knee Pain & Status</strong>
+            <span class="text-slate-300">Pre: ${selLog.preVas}/10 → Post: ${selLog.postVas}/10 • ${selLog.exercises.length} Exercises</span>
+          </div>
+          <div class="card-inset p-3">
+            <strong class="text-lime block mb-1">Saved Notes (${hasNote ? 'Present' : 'None'})</strong>
+            <span class="text-slate-300">${selLog.dailyNote ? selLog.dailyNote : (exNotes.length ? exNotes.map(e => `${e.name}: ${e.userNote}`).join(' | ') : 'No notes written for this date yet.')}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function setJournalViewMode(mode) {
+      appState.journalMode = mode;
+      if (!appState.journalAnchorDateStr) appState.journalAnchorDateStr = appState.selectedDateStr;
+      saveState();
+      renderNotesJournalView();
+    }
+
+    function shiftJournalPeriod(delta) {
+      const anchor = appState.journalAnchorDateStr || appState.selectedDateStr;
+      if (appState.journalMode === 'monthly') {
+        const dt = parseDateStr(anchor);
+        dt.setMonth(dt.getMonth() + delta);
+        appState.journalAnchorDateStr = toDateStr(dt);
+      } else {
+        appState.journalAnchorDateStr = addDaysToDateStr(anchor, delta * 7);
+      }
+      saveState();
+      renderNotesJournalView();
     }
 
     function renderNotesJournalView() {
+      const mode = appState.journalMode || 'weekly';
+      const anchor = appState.journalAnchorDateStr || appState.selectedDateStr;
       const q = (document.getElementById('journal-search-input')?.value || '').toLowerCase();
       const tag = document.getElementById('journal-tag-filter')?.value || 'ALL';
-      const list = appState.days.filter(d => (tag === 'ALL' || (d.noteTags || []).includes(tag)) && (!q || d.title.toLowerCase().includes(q) || (d.dailyNote || '').toLowerCase().includes(q)));
-      document.getElementById('journal-entries-container').innerHTML = list.map((d) => {
-        const idx = appState.days.findIndex(item => item.dayNumber === d.dayNumber);
+
+      document.getElementById('journal-mode-weekly').className = mode === 'weekly'
+        ? 'px-3 py-1.5 text-xs font-extrabold bg-lime text-dark'
+        : 'px-3 py-1.5 text-xs font-bold text-slate-300';
+      document.getElementById('journal-mode-monthly').className = mode === 'monthly'
+        ? 'px-3 py-1.5 text-xs font-extrabold bg-lime text-dark'
+        : 'px-3 py-1.5 text-xs font-bold text-slate-300';
+
+      let targetDates = [];
+      const monthlyBox = document.getElementById('journal-monthly-overview-box');
+
+      if (mode === 'weekly') {
+        monthlyBox.classList.add('hidden');
+        const monStr = getMondayOfWeek(anchor);
+        const sunStr = addDaysToDateStr(monStr, 6);
+        document.getElementById('journal-period-label').textContent = `Week: ${formatHumanDate(monStr)} – ${formatHumanDate(sunStr)}`;
+        for (let i = 0; i < 7; i++) {
+          targetDates.push(addDaysToDateStr(monStr, i));
+        }
+      } else {
+        const dt = parseDateStr(anchor);
+        const y = dt.getFullYear();
+        const m = dt.getMonth() + 1;
+        const daysInMonth = new Date(y, m, 0).getDate();
+        document.getElementById('journal-period-label').textContent = dt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        for (let d = 1; d <= daysInMonth; d++) {
+          targetDates.push(`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+        }
+
+        monthlyBox.classList.remove('hidden');
+        const notedCount = targetDates.filter(ds => dayHasNotes(appState.logsByDate[ds])).length;
+        monthlyBox.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <strong class="text-white">Monthly Note Map</strong>
+            <span class="font-mono text-cyan font-bold">${notedCount} Days With Notes</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">
+            ${targetDates.map(ds => {
+              const log = appState.logsByDate[ds];
+              const hasN = dayHasNotes(log);
+              const dayNum = parseDateStr(ds).getDate();
+              return `
+                <button onclick="openDateWorkout('${ds}')" class="p-1.5 rounded-lg text-center text-xs ${hasN ? 'bg-cyan-soft text-cyan font-extrabold' : 'card-inset text-slate-400'}">
+                  <div>${dayNum}</div>
+                  <div class="text-[9px]">${hasN ? '📝' : '·'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const entries = targetDates.map(ds => getOrCreateDayLog(ds)).filter(d => {
+        const hasN = dayHasNotes(d);
+        if (mode === 'monthly' && !hasN && tag === 'ALL' && !q) return false;
+        if (tag === 'HAS_NOTE' && !hasN) return false;
+        if (tag !== 'ALL' && tag !== 'HAS_NOTE' && !(d.noteTags || []).includes(tag)) return false;
+        const exNotesText = d.exercises.map(e => e.userNote || '').join(' ').toLowerCase();
+        if (q && !d.title.toLowerCase().includes(q) && !(d.dailyNote || '').toLowerCase().includes(q) && !exNotesText.includes(q)) return false;
+        return true;
+      });
+
+      if (!entries.length) {
+        document.getElementById('journal-entries-container').innerHTML = `
+          <div class="card p-6 text-center text-xs text-slate-400">
+            No journal notes found for this ${mode} filter. Tap any workout day to add notes!
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('journal-entries-container').innerHTML = entries.map(d => {
+        const hasN = dayHasNotes(d);
+        const exNotes = d.exercises.filter(ex => (ex.userNote || '').trim());
         return `
-          <div class="card p-4 space-y-2">
-            <div class="flex justify-between items-center gap-2">
-              <strong class="text-white text-sm">${d.title}</strong>
-              <button onclick="selectDay(${idx}); switchTab('today');" class="px-3 py-1 bg-surface-3 text-xs font-bold text-lime">Open Day →</button>
+          <div class="card p-4 space-y-2.5">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-surface-3 text-white">${formatHumanDate(d.dateStr)}</span>
+                <strong class="text-white text-sm">${d.title}</strong>
+                ${hasN ? '<span class="note-dot">📝 NOTE</span>' : ''}
+              </div>
+              <button onclick="openDateWorkout('${d.dateStr}')" class="px-3 py-1 bg-lime text-dark text-xs font-bold">Open Day →</button>
             </div>
-            <div class="text-xs font-mono text-cyan">Pain: Pre ${d.preVas}/10 → Post ${d.postVas}/10</div>
-            <p class="text-xs text-slate-300" style="margin:0;">${d.dailyNote || 'No notes logged for this day yet.'}</p>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-cyan">
+              <span>Pain: Pre ${d.preVas}/10 → Post ${d.postVas}/10</span>
+              ${(d.noteTags || []).map(t => `<span class="px-2 py-0.5 rounded bg-lime-soft text-lime text-[10px]">${t}</span>`).join('')}
+            </div>
+            <p class="text-xs text-slate-200" style="margin:0;">${d.dailyNote || '<span class="text-slate-400">No session summary note logged.</span>'}</p>
+            ${exNotes.length ? `<div class="card-inset p-2.5 space-y-1 text-xs">${exNotes.map(en => `<div><strong class="text-amber">${en.name}:</strong> <span class="text-slate-300">${en.userNote}</span></div>`).join('')}</div>` : ''}
           </div>
         `;
       }).join('');
     }
 
     function renderAnalyticsView() {
+      const monStr = getMondayOfWeek(appState.selectedDateStr);
+      const weekDays = [];
+      for (let i = 0; i < 7; i++) weekDays.push(getOrCreateDayLog(addDaysToDateStr(monStr, i)));
+
       let vasSum = 0, loadKg = 0, doneSets = 0, totSets = 0;
-      appState.days.forEach(d => {
+      weekDays.forEach(d => {
         vasSum += d.postVas;
         d.exercises.forEach(ex => ex.sets.forEach(s => {
           totSets++;
@@ -1633,9 +2226,12 @@
       document.getElementById('analytics-total-load').textContent = `${Math.round(formatWeight(loadKg))} ${appState.unit}`;
       document.getElementById('analytics-adherence').textContent = `${totSets ? Math.round((doneSets / totSets) * 100) : 0}%`;
 
-      document.getElementById('analytics-chart-container').innerHTML = appState.days.map(d => `
+      document.getElementById('analytics-chart-container').innerHTML = weekDays.map(d => `
         <div class="card-inset p-2.5 flex items-center justify-between text-xs">
-          <strong class="text-white">${d.shortName} (Day ${d.dayNumber})</strong>
+          <div class="flex items-center gap-2">
+            <strong class="text-white">${formatHumanDate(d.dateStr)}</strong>
+            ${dayHasNotes(d) ? '<span class="note-dot">📝</span>' : ''}
+          </div>
           <span class="font-mono font-bold ${d.postVas <= 3 ? 'text-emerald' : 'text-amber'}">Post Pain: ${d.postVas}/10</span>
         </div>
       `).join('');
@@ -1669,7 +2265,7 @@
     function startQuickIsoTimer(sec) {
       setTimerPreset(sec, `${sec}s HOLD`);
       toggleTimer();
-      showToast(`Started ${sec}s isometric hold.`, 'info');
+      showToast(`Started ${sec}s isometric hold.`);
     }
 
     function toggleTimer() {
@@ -1688,7 +2284,7 @@
           timerState.remaining = 0;
           timerState.running = false;
           clearInterval(timerState.intervalId);
-          showToast('Timer Complete!', 'success');
+          showToast('Timer Complete!');
         }
         updateTimerUI();
       }, 1000);
@@ -1705,7 +2301,7 @@
     function closeTimerModal() { document.getElementById('timer-modal').classList.add('hidden'); }
 
     function openGuidedPlayer() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       guidedState.steps = [
         { kind: 'warmup', phase: 'STEP 1 • WARM-UP', title: 'Quick Tendon Primer', prescription: `${day.warmup.steps.length} Drills`, cue: day.warmup.steps.map(s => s.text).join(' • '), seconds: 60 },
         ...day.exercises.map((ex, i) => ({
@@ -1743,7 +2339,7 @@
       document.getElementById('player-move-cue').textContent = st.cue;
       const segs = document.getElementById('player-progress-segments');
       segs.style.gridTemplateColumns = `repeat(${guidedState.steps.length}, 1fr)`;
-      segs.innerHTML = guidedState.steps.map((_, i) => `<div style="height:6px;border-radius:99px;background:${i <= idx ? '#a4ff00' : '#252932'}"></div>`).join('');
+      segs.innerHTML = guidedState.steps.map((_, i) => `<div style="height:6px;border-radius:99px;background:${i <= idx ? '#1d4ed8' : '#cbd5e1'}"></div>`).join('');
       updateGuidedUI();
     }
 
@@ -1769,7 +2365,7 @@
           guidedState.remaining = 0;
           guidedState.running = false;
           clearInterval(guidedState.intervalId);
-          showToast('Block Complete!', 'success');
+          showToast('Block Complete!');
         }
         updateGuidedUI();
       }, 1000);
@@ -1778,7 +2374,7 @@
     function prevGuidedStep() { if (guidedState.currentIndex > 0) loadGuidedStep(guidedState.currentIndex - 1); }
 
     function completeAndNextGuidedStep() {
-      const day = appState.days[appState.selectedDayIndex];
+      const day = getCurrentDayLog();
       const st = guidedState.steps[guidedState.currentIndex];
       if (st.kind === 'warmup') day.warmup.steps.forEach(s => s.done = true);
       else if (st.kind === 'exercise') {
@@ -1808,7 +2404,7 @@
       r.onload = ev => {
         try {
           const d = JSON.parse(ev.target.result);
-          if (d.days) { appState = d; saveState(); renderAll(); showToast('Backup restored!', 'success'); }
+          if (d.logsByDate || d.days) { appState = { ...appState, ...d }; saveState(); renderAll(); showToast('Backup restored!'); }
         } catch (err) {}
       };
       r.readAsText(f);
@@ -1818,7 +2414,7 @@
       const c = document.getElementById('toast-container');
       const el = document.createElement('div');
       el.className = 'px-4 py-3 rounded-xl card text-xs font-bold text-white';
-      el.style.borderColor = 'rgba(164,255,0,0.5)';
+      el.style.borderColor = '#1d4ed8';
       el.textContent = msg;
       c.appendChild(el);
       setTimeout(() => el.remove(), 3000);

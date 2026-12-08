@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SquashTendon Pro — Bulletproof Knees & Squash Rehab</title>
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SquashTendon Pro" />
+  <meta name="application-name" content="SquashTendon Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwa-manifest-link" rel="manifest" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" />
+
+  <script>
+    window.copyFullAppCode = function () {
+      try {
+        var fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        var textArea = document.createElement('textarea');
+        textArea.value = fullHtml;
+        textArea.style.position = 'fixed';
+        textArea.style.top = '0';
+        textArea.style.left = '0';
+        textArea.style.opacity = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        textArea.setSelectionRange(0, fullHtml.length);
+        var copied = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (typeof showToast === 'function') {
+          showToast(copied ? 'Complete app code copied! Paste into index.html on GitHub.' : 'Select all and copy from the code panel.', copied ? 'success' : 'warning');
+        }
+      } catch (err) {
+        if (typeof showToast === 'function') {
+          showToast('Could not auto-copy in this frame.', 'warning');
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-pure: #08090b;
+      --surface-1: #121418;
+      --surface-2: #1a1d24;
+      --surface-3: #252932;
+      --lime: #a4ff00;
+      --cyan: #00e5ff;
+      --pink: #ff2e63;
+      --amber: #ffb020;
+      --emerald: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-pure) !important;
+      color: var(--text-main) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .w-full { width: 100%; }
+    .max-w-6xl { max-width: 1080px; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-sm { max-width: 24rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(14, 16, 21, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(0.65rem + env(safe-area-inset-top)) 1rem 0.65rem 1rem;
+    }
+
+    main {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #181b22 0%, #12141a 100%);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .card-inset {
+      background: #0c0e12;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0.95rem;
+    }
+    .hero-card {
+      background: radial-gradient(110% 100% at 100% 0%, rgba(164, 255, 0, 0.16) 0%, rgba(0, 229, 255, 0.08) 45%, #151820 100%);
+      border: 1px solid rgba(164, 255, 0, 0.28);
+      border-radius: 1.4rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-dark { color: #08090b; }
+    .text-lime { color: var(--lime); }
+    .text-cyan { color: var(--cyan); }
+    .text-pink { color: var(--pink); }
+    .text-amber { color: var(--amber); }
+    .text-emerald { color: var(--emerald); }
+
+    .bg-lime { background-color: var(--lime); }
+    .bg-lime-soft { background-color: rgba(164, 255, 0, 0.14); border: 1px solid rgba(164, 255, 0, 0.35); }
+    .bg-cyan-soft { background-color: rgba(0, 229, 255, 0.12); border: 1px solid rgba(0, 229, 255, 0.32); }
+    .bg-emerald-soft { background-color: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .bg-amber-soft { background-color: rgba(255, 176, 32, 0.14); border: 1px solid rgba(255, 176, 32, 0.35); }
+    .bg-pink-soft { background-color: rgba(255, 46, 99, 0.15); border: 1px solid rgba(255, 46, 99, 0.38); }
+    .bg-surface-3 { background-color: var(--surface-3); }
+
+    .font-mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-semibold { font-weight: 600; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.06em; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.8rem; }
+    .text-sm { font-size: 0.9rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.15rem; }
+    .text-xl { font-size: 1.3rem; }
+    .text-2xl { font-size: 1.55rem; }
+    .text-4xl { font-size: 2.3rem; }
+    .rounded-lg { border-radius: 0.65rem; }
+    .rounded-xl { border-radius: 0.9rem; }
+    .rounded-2xl { border-radius: 1.25rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .line-through { text-decoration: line-through; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 9999px;
+      font-family: inherit;
+      min-height: 38px;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    input[type="number"], input[type="text"], select, textarea {
+      background-color: #1c2029;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.65rem;
+      font-size: 16px !important;
+      min-height: 44px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--lime);
+      box-shadow: 0 0 0 2px rgba(164, 255, 0, 0.2);
+    }
+
+    .set-row-card {
+      background: #0d0f14;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.95rem;
+      padding: 0.65rem 0.75rem;
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 0.85fr 68px;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .set-row-card.completed {
+      background: rgba(34, 197, 94, 0.09);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .set-field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .set-field-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .set-field-box input {
+      width: 100%;
+      text-align: center;
+      padding: 0.4rem 0.2rem;
+      min-height: 40px;
+      font-weight: 700;
+    }
+
+    input[type="range"].vas-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #22c55e 0%, #a4ff00 30%, #ffb020 55%, #ff2e63 100%);
+      outline: none;
+    }
+    input[type="range"].vas-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #08090b;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .bottom-0 { bottom: 0; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .bg-modal { background-color: rgba(0, 0, 0, 0.86); }
+
+    nav.bottom-nav {
+      background: rgba(16, 18, 24, 0.92);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom);
+      height: calc(4.2rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex { display: flex !important; }
+      .md\:hidden { display: none !important; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      html, body { padding-bottom: 2rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-8 { grid-column: span 8 / span 8; }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-lime flex items-center justify-center shrink-0" style="width:36px;height:36px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#08090b" stroke-width="2.6">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="10" cy="9.5" r="1" fill="#08090b" />
+            <circle cx="14" cy="9.5" r="1" fill="#08090b" />
+            <path d="M8 15c2-1.5 6-1.5 8 0" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base text-white" style="margin:0;line-height:1.15;">SquashTendon <span class="text-lime">PRO</span></h1>
+          <p id="header-level-subtitle" class="text-[11px] text-slate-400" style="margin:0;">Phase 1 • Pain Relief & Isometric Base</p>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center card-inset p-1 gap-1">
+        <button id="tab-overview" onclick="switchTab('overview')" class="px-3.5 py-1.5 text-xs font-bold bg-surface-3 text-white">Program & Levels</button>
+        <button id="tab-today" onclick="switchTab('today')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Today's Workout</button>
+        <button id="tab-notes" onclick="switchTab('notes')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Notes & Journal</button>
+        <button id="tab-analytics" onclick="switchTab('analytics')" class="px-3.5 py-1.5 text-xs font-bold text-slate-400">Progress</button>
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <button id="unit-toggle" onclick="toggleUnit()" class="px-3 py-1.5 bg-surface-3 text-xs font-mono font-bold text-cyan">KG</button>
+        <button onclick="openTimerModal()" class="px-3 py-1.5 bg-lime text-dark text-xs font-extrabold">⏱ Timer</button>
+        <button onclick="openInstallModal()" class="px-2.5 py-1.5 bg-surface-3 text-xs font-bold text-slate-200" title="Install or Copy Code">📲</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-container" class="fixed bottom-20 md:bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <main>
+    <!-- TAB 1: PROGRAM OVERVIEW & LEVEL SELECTOR -->
+    <section id="view-overview" class="space-y-6">
+      <div class="hero-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-lime text-dark">Bulletproof Knees Protocol</span>
+          <span class="text-xs font-mono text-cyan font-bold">Squash Patellar Tendinopathy System</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white" style="margin:0;">How This Program Bulletproofs Your Knees</h2>
+        <p class="text-sm text-slate-300" style="margin:0;">
+          Patellar tendons don't heal from complete rest—they remodel through <strong>targeted heavy slow tension</strong> and <strong>isometric analgesia</strong>, spaced with <strong>48–72 hour collagen recovery windows</strong> so you can absorb explosive front-court squash lunges without flare-ups.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+          <div class="card-inset p-3.5">
+            <div class="text-xs font-extrabold text-lime uppercase mb-1">1. Calm Pain First (Isometrics)</div>
+            <p class="text-xs text-slate-400" style="margin:0;">45-second holds at a 60° knee angle switch off pain signals in the brain for ~45 minutes and prime the tendon before movement.</p>
+          </div>
+          <div class="card-inset p-3.5">
+            <div class="text-xs font-extrabold text-cyan uppercase mb-1">2. Rebuild Capacity (ATG / HSR)</div>
+            <p class="text-xs text-slate-400" style="margin:0;">Slow 3-second lowering under controlled Knees-Over-Toes angles thickens tendon collagen fibers where squash decelerations load them most.</p>
+          </div>
+          <div class="card-inset p-3.5">
+            <div class="text-xs font-extrabold text-amber uppercase mb-1">3. Offload the Knee (Hips & Calves)</div>
+            <p class="text-xs text-slate-400" style="margin:0;">Dedicated posterior chain, soleus, and groin days absorb split-step shock so your patellar tendon isn't doing all the braking.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-lime">Step 1 • Select Your Current Knee Level</span>
+            <h3 class="text-lg font-extrabold text-white" style="margin:2px 0 0 0;">Tailor Weights, Hold Times & Depth to Your Pain Level</h3>
+          </div>
+          <span class="text-xs text-slate-400">Tap a level to update all 7 days</span>
+        </div>
+        <div id="level-selector-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="card p-5 space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan">Step 2 • Week-to-Week Progression Rules</span>
+          <h3 class="text-lg font-extrabold text-white" style="margin:2px 0 0 0;">How Your Knees Get Stronger Every Week (Traffic-Light Rule)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="card-inset p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-white">Week 1 → Week 2: Master Tempo & Pain Control</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-soft text-emerald">VAS ≤ 3/10</span>
+            </div>
+            <p class="text-xs text-slate-400" style="margin:0;">Keep weights moderate. Focus on strict 3-second lowering phases. If morning stiffness settles within 24 hours, add <strong>+2.5 kg (5 lbs)</strong> in Week 2.</p>
+          </div>
+          <div class="card-inset p-4 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-white">Week 3 → Week 4: Deepen Range & Squash Speed</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-lime-soft text-lime">PROGRESS</span>
+            </div>
+            <p class="text-xs text-slate-400" style="margin:0;">Increase knee-over-toe travel on ATG Split Squats & Peterson Step-Ups. Use Week 4 as a 20% volume deload before advancing to the next Level.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-lime">Step 3 • Your 7-Day Blueprint</span>
+            <h3 class="text-lg font-extrabold text-white" style="margin:2px 0 0 0;">What Each Day Targets & How It Builds Into the Next</h3>
+          </div>
+          <button onclick="switchTab('today')" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">Go to Today's Workout →</button>
+        </div>
+        <div id="overview-days-blueprint" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TODAY'S WORKOUT -->
+    <section id="view-today" class="hidden space-y-5">
+      <div class="card p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-bold uppercase text-slate-400">Select Training Day</span>
+          <span id="microcycle-progress-text" class="text-xs font-mono text-lime font-bold">0/7 Days Done</span>
+        </div>
+        <div id="day-selector-strip" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+
+      <div class="hero-card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="day-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-lime text-dark">DAY 1 • MON</span>
+            <span id="day-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-soft text-cyan">Phase 1</span>
+          </div>
+          <button onclick="openGuidedPlayer()" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">▶ Guided Timer Mode</button>
+        </div>
+        <h2 id="day-title" class="text-xl font-extrabold text-white" style="margin:0;">Day 1: Calm Tendon Pain & Heavy Slow Strength</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+          <div class="card-inset p-3">
+            <div class="text-[10px] font-extrabold uppercase text-lime mb-0.5">🎯 Primary Target</div>
+            <div id="day-target-text" class="text-xs text-slate-200">Patellar tendon collagen & VMO quad strength</div>
+          </div>
+          <div class="card-inset p-3">
+            <div class="text-[10px] font-extrabold uppercase text-cyan mb-0.5">💡 Why These Moves</div>
+            <div id="day-why-text" class="text-xs text-slate-200">Isometrics numb pain first so slow squats load the tendon safely.</div>
+          </div>
+          <div class="card-inset p-3">
+            <div class="text-[10px] font-extrabold uppercase text-amber mb-0.5">📈 How It Builds</div>
+            <div id="day-builds-text" class="text-xs text-slate-200">Sets up 48h collagen remodeling before Thursday's eccentric block.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-white" style="margin:0;">Knee Pain Check (0 = No Pain, 10 = Worst)</h3>
+            <span id="vas-zone-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-soft text-emerald">0–3 Safe Zone</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="card-inset p-3.5">
+              <div class="flex justify-between mb-1.5">
+                <label class="text-xs font-bold text-slate-400">Before Workout Pain</label>
+                <span id="pre-vas-value" class="font-mono text-base font-extrabold text-emerald">2 / 10</span>
+              </div>
+              <input id="pre-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('pre', this.value)" class="w-full vas-slider" />
+            </div>
+            <div class="card-inset p-3.5 space-y-2">
+              <div class="flex justify-between">
+                <label class="text-xs font-bold text-slate-400">After Workout Pain</label>
+                <span id="post-vas-value" class="font-mono text-base font-extrabold text-emerald">2 / 10</span>
+              </div>
+              <input id="post-vas-slider" type="range" min="0" max="10" value="2" oninput="updateVasScore('post', this.value)" class="w-full vas-slider" />
+              <div class="flex items-center justify-between pt-1.5 border-t text-xs">
+                <span class="text-slate-300">Next morning stiffness normal?</span>
+                <div class="flex gap-1.5">
+                  <button id="resp-settled-yes" onclick="set24hResponse(true)" class="px-2.5 py-1 text-xs font-bold">Yes</button>
+                  <button id="resp-settled-no" onclick="set24hResponse(false)" class="px-2.5 py-1 text-xs font-bold">Stiff</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="vas-clinical-advice" class="p-3 rounded-xl bg-emerald-soft flex items-center justify-between gap-3">
+            <div id="vas-clinical-text" class="text-xs text-slate-200"><strong>Safe Zone (0–3):</strong> Pain is controlled. Complete your sets and add +2.5 kg next week if tempo feels smooth.</div>
+            <button id="flareup-swap-btn" onclick="applyFlareUpProtocol()" class="hidden shrink-0 px-3 py-1.5 bg-pink text-white text-xs font-extrabold">Switch to Pain-Relief Holds</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 card p-5 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-cyan">Hold & Rest Timer</span>
+            <span id="timer-mode-label" class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-3 text-slate-200">45s HOLD</span>
+          </div>
+          <div class="card-inset p-4 text-center">
+            <div id="timer-display" class="font-mono text-4xl font-extrabold text-white">00:45</div>
+            <div class="flex justify-center gap-2 mt-3">
+              <button id="timer-start-btn" onclick="toggleTimer()" class="px-5 py-2 bg-lime text-dark font-extrabold text-xs">Start</button>
+              <button onclick="resetTimer()" class="px-4 py-2 bg-surface-3 text-white font-bold text-xs">Reset</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setTimerPreset(45, '45s HOLD')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-lime">45s</button>
+            <button onclick="setTimerPreset(60, '60s REST')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-white">60s</button>
+            <button onclick="setTimerPreset(90, '90s REST')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-cyan">90s</button>
+            <button onclick="setTimerPreset(120, '2m REST')" class="py-2 bg-surface-3 text-xs font-mono font-bold text-cyan">120s</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="warmup-card" class="card p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b">
+          <div>
+            <h3 class="text-base font-extrabold text-white" style="margin:0;">⚡ Step 1: Quick Warm-Up (<span id="warmup-duration-badge">6 MINS</span>)</h3>
+            <p id="warmup-subtitle" class="text-xs text-slate-400" style="margin:2px 0 0 0;">Warms joint fluid and reduces tendon stiffness before loading.</p>
+          </div>
+          <button id="toggle-all-warmup-btn" onclick="toggleAllWarmup()" class="px-3.5 py-1.5 bg-lime-soft text-xs font-extrabold text-lime">Check All Warm-Up</button>
+        </div>
+        <div id="warmup-steps-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <div id="recovery-checkin-card" class="hidden card p-5 space-y-3">
+        <h3 class="text-base font-extrabold text-white" style="margin:0;">Day 7 Recovery Check-In</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="card-inset p-3"><label class="block text-xs text-slate-400 mb-1">Sleep (Hours)</label><input id="rec-sleep" type="number" step="0.5" value="8.5" onchange="updateRecoveryMetric('sleep', this.value)" class="w-full" /></div>
+          <div class="card-inset p-3"><label class="block text-xs text-slate-400 mb-1">Water (Liters)</label><input id="rec-hydration" type="number" step="0.25" value="3.5" onchange="updateRecoveryMetric('hydration', this.value)" class="w-full" /></div>
+          <div class="card-inset p-3"><label class="block text-xs text-slate-400 mb-1">Morning Stiffness (0-10)</label><input id="rec-stiffness" type="number" step="1" value="1" onchange="updateRecoveryMetric('stiffness', this.value)" class="w-full" /></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div>
+          <h3 class="text-lg font-extrabold text-white" style="margin:0;">Step 2: Exercises & Set Logger</h3>
+          <p class="text-xs text-slate-400" style="margin:0;">Log your weight, hold seconds or reps, and knee pain for each set.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openAddExerciseModal()" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-white">+ Add Move</button>
+          <button id="complete-day-btn" onclick="toggleDayComplete()" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">Complete Day ✓</button>
+        </div>
+      </div>
+
+      <div id="exercises-container" class="space-y-4"></div>
+
+      <div class="card p-5 space-y-3">
+        <h3 class="text-base font-extrabold text-white" style="margin:0;">Session & Knee Symptom Notes</h3>
+        <div id="daily-note-tags-container" class="flex flex-wrap gap-2"></div>
+        <textarea id="daily-session-note-input" rows="3" oninput="updateDailyNoteText(this.value)" placeholder="How did your knee feel during lunges? Did you wear a tendon strap or play squash today?" class="w-full"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTES & JOURNAL -->
+    <section id="view-notes" class="hidden space-y-5">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-white" style="margin:0;">Knee Rehab & Court Journal</h2>
+            <p class="text-xs text-slate-400" style="margin:0;">Track symptom triggers, court sessions, and exercise notes across the week.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="exportWorkoutData('json')" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-cyan">Backup JSON</button>
+            <button onclick="exportWorkoutData('csv')" class="px-3.5 py-2 bg-surface-3 text-xs font-bold text-lime">Export CSV</button>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="journal-search-input" type="text" oninput="renderNotesJournalView()" placeholder="Search notes or exercises..." class="flex-1" />
+          <select id="journal-tag-filter" onchange="renderNotesJournalView()">
+            <option value="ALL">All Tags</option>
+            <option value="Court Session Today">Court Session Today</option>
+            <option value="Tendon Strap Used">Tendon Strap Used</option>
+            <option value="Morning Stiffness">Morning Stiffness</option>
+            <option value="Flare-Up">Flare-Up</option>
+            <option value="Felt Springy">Felt Springy</option>
+          </select>
+        </div>
+      </div>
+      <div id="journal-entries-container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: PROGRESS & ANALYTICS -->
+    <section id="view-analytics" class="hidden space-y-5">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-white" style="margin:0;">Tendon Resilience & Progress</h2>
+            <p class="text-xs text-slate-400" style="margin:0;">Goal: Keep pain ≤ 3/10 while steadily increasing load capacity.</p>
+          </div>
+          <div class="flex gap-4 card-inset px-4 py-2.5">
+            <div><span class="text-[10px] text-slate-400 block">AVG PAIN</span><strong id="analytics-avg-vas" class="font-mono text-emerald">2.0/10</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">TOTAL LOAD</span><strong id="analytics-total-load" class="font-mono text-cyan">0 kg</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">SETS DONE</span><strong id="analytics-adherence" class="font-mono text-lime">0%</strong></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2 border-t">
+          <button onclick="exportWorkoutData('json')" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-white">Download Backup (JSON)</button>
+          <label class="px-3 py-1.5 rounded-full bg-cyan-soft text-xs font-bold text-cyan" style="cursor:pointer;display:inline-flex;align-items:center;">
+            Restore Backup <input type="file" accept=".json" onchange="importWorkoutData(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="card p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white" style="margin:0;">7-Day Pain Trend (Target ≤ 3/10)</h3>
+          <div id="analytics-chart-container" class="space-y-2"></div>
+        </div>
+        <div class="card p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-white" style="margin:0;">Bulletproof Knee Milestones</h3>
+          <div id="benchmarks-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav grid grid-cols-4 px-1">
+    <button id="mob-tab-overview" onclick="switchTab('overview')" class="flex flex-col items-center justify-center text-lime font-extrabold"><span class="text-xs">Overview</span></button>
+    <button id="mob-tab-today" onclick="switchTab('today')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-xs">Workout</span></button>
+    <button id="mob-tab-notes" onclick="switchTab('notes')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-xs">Journal</span></button>
+    <button id="mob-tab-analytics" onclick="switchTab('analytics')" class="flex flex-col items-center justify-center text-slate-400"><span class="text-xs">Progress</span></button>
+  </nav>
+
+  <!-- Modals -->
+  <div id="add-exercise-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
+    <div class="card max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold text-white" style="margin:0;">Add Custom Exercise</h3><button onclick="closeAddExerciseModal()" class="text-slate-400 px-2">✕</button></div>
+      <form onsubmit="handleAddExercise(event)" class="space-y-3">
+        <input id="new-ex-name" type="text" required placeholder="Exercise Name (e.g., Slant Board Squat)" class="w-full" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="new-ex-type"><option value="reps">Reps (Count)</option><option value="isometric">Isometric (Seconds)</option></select>
+          <input id="new-ex-tempo" type="text" value="3s Down / 3s Up" />
+        </div>
+        <input id="new-ex-target" type="text" placeholder="Target Muscle / Tissue (e.g., Patellar Tendon & Quads)" class="w-full" />
+        <input id="new-ex-cue" type="text" placeholder="Why & How to Perform" class="w-full" />
+        <div class="flex justify-end gap-2"><button type="button" onclick="closeAddExerciseModal()" class="px-4 py-2 bg-surface-3 text-xs text-white">Cancel</button><button type="submit" class="px-4 py-2 bg-lime text-dark text-xs font-extrabold">Add Exercise</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
+    <div class="card max-w-sm w-full p-6 text-center space-y-4">
+      <div class="flex justify-between items-center"><span class="text-xs font-extrabold text-cyan">HOLD & REST TIMER</span><button onclick="closeTimerModal()" class="text-slate-400 px-2">✕</button></div>
+      <div id="modal-timer-display" class="font-mono text-4xl font-extrabold text-white">00:45</div>
+      <div class="flex justify-center gap-2">
+        <button onclick="toggleTimer()" id="modal-timer-start-btn" class="px-5 py-2.5 bg-lime text-dark font-extrabold text-xs">Start</button>
+        <button onclick="resetTimer()" class="px-4 py-2.5 bg-surface-3 text-white text-xs font-bold">Reset</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="setTimerPreset(45, '45s HOLD')" class="py-2 card-inset text-xs font-mono text-lime font-bold">45s Hold</button>
+        <button onclick="setTimerPreset(90, '90s REST')" class="py-2 card-inset text-xs font-mono text-cyan font-bold">90s Rest</button>
+        <button onclick="setTimerPreset(120, '2m REST')" class="py-2 card-inset text-xs font-mono text-white font-bold">120s Rest</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-modal flex items-center justify-center p-4">
+    <div class="card max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold text-white" style="margin:0;">Save App to iPhone</h3><button onclick="closeInstallModal()" class="text-slate-400 px-2">✕</button></div>
+      <p class="text-xs text-slate-300" style="margin:0;">Host free on GitHub Pages (Public repo) and tap <strong>Share → Add to Home Screen</strong> in Safari.</p>
+      <button onclick="copyFullAppCode()" class="w-full py-3 bg-lime text-dark font-extrabold text-xs uppercase">Copy Complete App Code</button>
+    </div>
+  </div>
+
+  <div id="guided-player-modal" class="hidden fixed inset-0 z-50 bg-modal flex flex-col justify-between p-5" style="background:#08090b;">
+    <div class="max-w-lg w-full mx-auto space-y-3">
+      <div class="flex items-center justify-between">
+        <span id="player-step-counter" class="text-xs font-mono font-bold text-lime">STEP 1 OF 5</span>
+        <button onclick="closeGuidedPlayer()" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-white">End ✕</button>
+      </div>
+      <div id="player-progress-segments" class="grid gap-1.5"></div>
+    </div>
+    <div class="max-w-lg w-full mx-auto text-center space-y-3">
+      <span id="player-phase-badge" class="px-3 py-1 rounded-full bg-surface-3 text-xs font-bold text-cyan">WARM-UP</span>
+      <h2 id="player-move-title" class="text-2xl font-extrabold text-white" style="margin:0;">Spanish Squat Hold</h2>
+      <p id="player-move-prescription" class="font-mono text-sm font-bold text-lime" style="margin:0;">4 Sets × 45s Hold</p>
+      <div class="mx-auto flex items-center justify-center" style="width:190px;height:190px;position:relative;">
+        <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg);">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#252932" stroke-width="8" />
+          <circle id="player-ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#a4ff00" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" />
+        </svg>
+        <div id="player-timer-readout" class="font-mono text-4xl font-extrabold text-white" style="position:absolute;">00:45</div>
+      </div>
+      <div class="card p-4 text-left text-xs text-slate-200"><strong class="text-cyan block mb-1">HOW & WHY</strong><span id="player-move-cue"></span></div>
+    </div>
+    <div class="max-w-lg w-full mx-auto grid grid-cols-3 gap-2">
+      <button onclick="prevGuidedStep()" class="py-3 bg-surface-3 text-white font-bold text-xs">← Prev</button>
+      <button id="player-play-btn" onclick="toggleGuidedTimer()" class="py-3 bg-lime text-dark font-extrabold text-xs">Start Timer</button>
+      <button onclick="completeAndNextGuidedStep()" class="py-3 bg-surface-3 text-lime font-extrabold text-xs">Done / Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'squash_tendon_pro_v4';
+    const QUICK_NOTE_TAGS = ['Court Session Today', 'Tendon Strap Used', 'Morning Stiffness', 'Flare-Up', 'Felt Springy'];
+
+    const REHAB_LEVELS = {
+      1: {
+        id: 1,
+        badge: 'LEVEL 1 • PAIN RELIEF',
+        name: 'Phase 1: Calm Pain & Isometric Base',
+        whenToUse: 'Best if knee pain is 4–6/10 during lunges or morning stiffness is noticeable.',
+        goal: 'Reduce tendon sensitivity with 45s holds and shallow, controlled knee-over-toe ranges.',
+        weightMult: 0.75,
+        isoBonus: 0
+      },
+      2: {
+        id: 2,
+        badge: 'LEVEL 2 • REBUILD',
+        name: 'Phase 2: Tendon Stiffness & Full ATG Depth',
+        whenToUse: 'Best once daily pain is ≤ 3/10 and 24-hour stiffness settles reliably.',
+        goal: 'Thicken patellar collagen via heavy slow resistance (3s down / 3s up) and deeper knee travel.',
+        weightMult: 1.0,
+        isoBonus: 0
+      },
+      3: {
+        id: 3,
+        badge: 'LEVEL 3 • MATCH READY',
+        name: 'Phase 3: Bulletproof Squash Lunge Power',
+        whenToUse: 'Best for tournament prep and absorbing repeated hard front-court squash lunges.',
+        goal: 'High-load eccentric braking, heavier single-leg strength, and explosive court stamina.',
+        weightMult: 1.25,
+        isoBonus: 15
+      }
+    };
+
+    const BASE_PROGRAM = [
+      {
+        dayNumber: 1, shortName: 'Mon',
+        title: 'Day 1: Calm Pain & Heavy Slow Quad Strength',
+        target: 'Patellar Tendon, VMO Quad & Soleus',
+        why: 'Heavy 45s isometric holds calm pain signals first so slow Knees-Over-Toes squats can stimulate collagen growth without irritation.',
+        buildsInto: 'Creates the primary collagen-building signal; Tuesday shifts off the knee so your tendon recovers for 48 hours.',
+        preVas: 2, postVas: 2, settled24h: true, completed: false, noteTags: ['Tendon Strap Used'], dailyNote: '',
+        recovery: { sleep: 8.0, hydration: 3.5, stiffness: 2 },
+        warmup: {
+          duration: '6 MINS',
+          focus: 'Warms knee synovial fluid and activates the shin/ankle shock absorbers.',
+          steps: [
+            { text: '2 min Backward Walk (treadmill off or light sled)', done: false },
+            { text: '20 Wall Tibialis Raises (lift toes high, 2s hold)', done: false },
+            { text: '10 per leg Bodyweight Patrick Step-Ups (heel flat)', done: false },
+            { text: '10 per leg Knee-to-Wall Ankle Rocks', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd1-e1', name: 'Spanish Squat Isometric Hold (60° Knee Angle)',
+            method: 'ISOMETRIC HOLD', type: 'isometric', prescription: '4 sets × 45 sec hold (Rest 90s)',
+            targetMuscle: 'Patellar Tendon & Quadriceps',
+            whyItHelps: 'Pulling back against a rigid strap loads the patellar tendon at 60° without joint friction, numbing pain for ~45 mins.',
+            howToDoIt: 'Loop strap behind knees, sit back until shins are vertical and knees bend ~60°. Hold steady.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 20, target: 45, pain: 2, completed: false },
+              { id: 's2', weight: 20, target: 45, pain: 2, completed: false },
+              { id: 's3', weight: 20, target: 45, pain: 2, completed: false },
+              { id: 's4', weight: 20, target: 45, pain: 1, completed: false }
+            ]
+          },
+          {
+            id: 'd1-e2', name: 'ATG Split Squat (Knees-Over-Toes)',
+            method: 'KNEES-OVER-TOES', type: 'reps', prescription: '3 sets × 8 reps/leg (3s down, 2s up)',
+            targetMuscle: 'Patellar Tendon, Quads & Hip Flexors',
+            whyItHelps: 'Builds strength in the exact deep-lunge position you hit when digging a drop shot in the front squash corner.',
+            howToDoIt: 'Elevate front foot on a step if tight. Let front knee travel smoothly past toes until hamstring covers calf.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 16, target: 8, pain: 2, completed: false },
+              { id: 's2', weight: 16, target: 8, pain: 2, completed: false },
+              { id: 's3', weight: 18, target: 8, pain: 2, completed: false }
+            ]
+          },
+          {
+            id: 'd1-e3', name: 'Poliquin Step-Up (25° Slant Board)',
+            method: 'KNEES-OVER-TOES', type: 'reps', prescription: '3 sets × 12 reps/leg (3s down)',
+            targetMuscle: 'VMO (Inner Quad) & Patellar Tendon',
+            whyItHelps: 'Strengthens the tendon through the first 30° of knee bend where deceleration forces peak during squash split-steps.',
+            howToDoIt: 'Stand on slant board, slowly lower opposite heel to tap the floor over 3 seconds without bouncing.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 10, target: 12, pain: 2, completed: false },
+              { id: 's2', weight: 10, target: 12, pain: 2, completed: false },
+              { id: 's3', weight: 12, target: 12, pain: 2, completed: false }
+            ]
+          }
+        ]
+      },
+      {
+        dayNumber: 2, shortName: 'Tue',
+        title: 'Day 2: Squash Rotational Power & Tendon Relief',
+        target: 'Rotational Core, Upper Back & Tendon Analgesia',
+        why: 'Builds forehand/backhand swing speed while giving your patellar tendon a dynamic break (isometric holds only).',
+        buildsInto: 'Maintains elite upper-body match power while Day 1 tendon collagen continues rebuilding.',
+        preVas: 2, postVas: 1, settled24h: true, completed: false, noteTags: [], dailyNote: '',
+        recovery: { sleep: 8.0, hydration: 3.5, stiffness: 1 },
+        warmup: {
+          duration: '5 MINS',
+          focus: 'Opens thoracic spine rotation and primes shoulder stability.',
+          steps: [
+            { text: '10 per side Open-Book Thoracic Rotations', done: false },
+            { text: '15 Band Pull-Aparts', done: false },
+            { text: '2 × 30 sec Light Wall Sit Primer', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd2-e1', name: 'Wall Sit Isometric Hold (60° Angle)',
+            method: 'ISOMETRIC HOLD', type: 'isometric', prescription: '3 sets × 45 sec hold (Rest 60s)',
+            targetMuscle: 'Patellar Tendon Analgesia',
+            whyItHelps: 'Keeps patellar tendon pain calm on an upper-body or light ghosting day without adding impact.',
+            howToDoIt: 'Press lower back flat against wall, knees at 60°, push heels firmly into floor.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 0, target: 45, pain: 1, completed: false },
+              { id: 's2', weight: 0, target: 45, pain: 1, completed: false },
+              { id: 's3', weight: 0, target: 45, pain: 1, completed: false }
+            ]
+          },
+          {
+            id: 'd2-e2', name: 'Half-Kneeling Landmine Rotational Press',
+            method: 'SQUASH POWER', type: 'reps', prescription: '3 sets × 8 reps/side',
+            targetMuscle: 'Obliques, Shoulders & Forehand/Backhand Torque',
+            whyItHelps: 'Transfers hip rotation into fast racket-head speed without stressing the knees.',
+            howToDoIt: 'Kneel on a pad, brace core, rotate torso and punch barbell upward explosively.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 25, target: 8, pain: 0, completed: false },
+              { id: 's2', weight: 27.5, target: 8, pain: 0, completed: false },
+              { id: 's3', weight: 27.5, target: 8, pain: 0, completed: false }
+            ]
+          },
+          {
+            id: 'd2-e3', name: 'Pallof Press Anti-Rotation Isometric',
+            method: 'CORE STABILITY', type: 'isometric', prescription: '3 sets × 30 sec/side',
+            targetMuscle: 'Deep Core & Lunge Trunk Control',
+            whyItHelps: 'Prevents your torso from collapsing forward when lunging wide for low balls.',
+            howToDoIt: 'Press cable handle straight out from chest and resist the pull to twist for 30 seconds.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 15, target: 30, pain: 0, completed: false },
+              { id: 's2', weight: 15, target: 30, pain: 0, completed: false },
+              { id: 's3', weight: 15, target: 30, pain: 0, completed: false }
+            ]
+          }
+        ]
+      },
+      {
+        dayNumber: 3, shortName: 'Wed',
+        title: 'Day 3: Active Recovery, ATG Mobility & Groin Armor',
+        target: 'Rectus Femoris Length, Hip Mobility & Adductors',
+        why: 'Tight quads yank constantly on the patellar tendon; ATG Couch Stretches release that tension while Copenhagen planks armor your groin.',
+        buildsInto: 'Restores full knee and hip range so Thursday’s eccentric quad work moves smoothly.',
+        preVas: 2, postVas: 1, settled24h: true, completed: false, noteTags: [], dailyNote: '',
+        recovery: { sleep: 8.5, hydration: 3.5, stiffness: 1 },
+        warmup: {
+          duration: '5 MINS',
+          focus: 'Gentle blood flow and hip capsule lubrication.',
+          steps: [
+            { text: '3 min Easy Spin Bike (high cadence, light resistance)', done: false },
+            { text: '10 per side 90/90 Hip Switches', done: false },
+            { text: '15 Slant Board Calf Pumps', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd3-e1', name: 'Single-Leg Leg Extension Isometric (60°)',
+            method: 'ISOMETRIC HOLD', type: 'isometric', prescription: '3 sets × 45 sec/leg',
+            targetMuscle: 'Isolated Patellar Tendon',
+            whyItHelps: 'Allows exact single-leg loading so your stronger leg cannot compensate for your sore knee.',
+            howToDoIt: 'Set machine arm at 60° bend, lift pad 1 inch off stack with one leg, and hold steady.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 25, target: 45, pain: 1, completed: false },
+              { id: 's2', weight: 25, target: 45, pain: 1, completed: false },
+              { id: 's3', weight: 25, target: 45, pain: 1, completed: false }
+            ]
+          },
+          {
+            id: 'd3-e2', name: 'ATG Couch Stretch',
+            method: 'ATG MOBILITY', type: 'isometric', prescription: '2 sets × 60 sec/side',
+            targetMuscle: 'Rectus Femoris (Front Quad) & Hip Flexor',
+            whyItHelps: 'Directly relieves resting tension pulling on the top of your kneecap.',
+            howToDoIt: 'Place back shin against wall, squeeze glute on back leg, and stay tall without arching lower back.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 0, target: 60, pain: 0, completed: false },
+              { id: 's2', weight: 0, target: 60, pain: 0, completed: false }
+            ]
+          },
+          {
+            id: 'd3-e3', name: 'Copenhagen Adductor Plank',
+            method: 'SQUASH GROIN', type: 'isometric', prescription: '3 sets × 30 sec/side',
+            targetMuscle: 'Adductors & Medial Knee Stability',
+            whyItHelps: 'Protects the inner knee and groin during wide side-to-side squash lunges.',
+            howToDoIt: 'Rest top knee/shin on a bench, lift hips into a straight side plank, and hold.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 0, target: 30, pain: 0, completed: false },
+              { id: 's2', weight: 0, target: 30, pain: 0, completed: false },
+              { id: 's3', weight: 0, target: 30, pain: 0, completed: false }
+            ]
+          }
+        ]
+      },
+      {
+        dayNumber: 4, shortName: 'Thu',
+        title: 'Day 4: Posterior Chain & Eccentric Braking Control',
+        target: 'Hamstrings, Glutes & Eccentric Quad Tendon',
+        why: 'Strong hamstrings and glutes share braking forces when lunging, while slow Reverse Nordics bulletproof the tendon under stretch.',
+        buildsInto: 'Builds deceleration strength before Friday’s high-heart-rate conditioning.',
+        preVas: 2, postVas: 2, settled24h: true, completed: false, noteTags: [], dailyNote: '',
+        recovery: { sleep: 8.0, hydration: 3.5, stiffness: 2 },
+        warmup: {
+          duration: '6 MINS',
+          focus: 'Activates glutes/hamstrings and prepares knee for eccentric stretch.',
+          steps: [
+            { text: '2 min Backward Treadmill Walk', done: false },
+            { text: '15 Glute Bridges (2 sec squeeze at top)', done: false },
+            { text: '12 Elephant Walks (alternating hamstring stretch)', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd4-e1', name: 'Romanian Deadlift (RDL)',
+            method: 'POSTERIOR CHAIN', type: 'reps', prescription: '3 sets × 8 reps (3s down)',
+            targetMuscle: 'Hamstrings & Glutes',
+            whyItHelps: 'Teaches your hips to absorb deceleration load so your patellar tendon takes less stress on court.',
+            howToDoIt: 'Keep knees slightly bent (15°), push hips straight back until hamstrings stretch, then drive hips forward.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 70, target: 8, pain: 0, completed: false },
+              { id: 's2', weight: 75, target: 8, pain: 0, completed: false },
+              { id: 's3', weight: 80, target: 8, pain: 0, completed: false }
+            ]
+          },
+          {
+            id: 'd4-e2', name: 'ATG Reverse Nordic Curl (Controlled)',
+            method: 'KNEES-OVER-TOES', type: 'reps', prescription: '3 sets × 6 reps (4s lean back)',
+            targetMuscle: 'Full-Length Quad & Patellar Tendon',
+            whyItHelps: 'Lengthens and strengthens the quadriceps tendon unit simultaneously—vital for deep lunges.',
+            howToDoIt: 'Kneel on a pad, keep hips straight, and lean torso back slowly for 4 seconds only as far as pain stays ≤ 3/10.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 0, target: 6, pain: 2, completed: false },
+              { id: 's2', weight: 0, target: 6, pain: 2, completed: false },
+              { id: 's3', weight: 0, target: 6, pain: 2, completed: false }
+            ]
+          },
+          {
+            id: 'd4-e3', name: 'Weighted Patrick Step-Up',
+            method: 'KNEES-OVER-TOES', type: 'reps', prescription: '3 sets × 12 reps/leg',
+            targetMuscle: 'VMO, Patellar Tendon & Ankle Mobility',
+            whyItHelps: 'Builds single-leg control with the heel flat, mimicking pushing off the back foot in squash.',
+            howToDoIt: 'Stand on a low step, keep working heel down, push knee past toes until opposite heel touches floor.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 12, target: 12, pain: 2, completed: false },
+              { id: 's2', weight: 14, target: 12, pain: 2, completed: false },
+              { id: 's3', weight: 14, target: 12, pain: 2, completed: false }
+            ]
+          }
+        ]
+      },
+      {
+        dayNumber: 5, shortName: 'Fri',
+        title: 'Day 5: Squash Rally Stamina & Tendon Stiffness',
+        target: 'Anaerobic VO2 Max & Elastic Tendon Stiffness',
+        why: 'Replicates 20-second squash rallies on an Assault Bike with zero pounding, preceded by heavy overcoming isometrics.',
+        buildsInto: 'Primes nervous system stiffness and match lungs ahead of Saturday’s main strength session.',
+        preVas: 2, postVas: 2, settled24h: true, completed: false, noteTags: [], dailyNote: '',
+        recovery: { sleep: 8.0, hydration: 4.0, stiffness: 1 },
+        warmup: {
+          duration: '5 MINS',
+          focus: 'Ramps heart rate and warms calves/ankles.',
+          steps: [
+            { text: '3 min Progressive Bike Spin', done: false },
+            { text: '20 Wall Tibialis Raises', done: false },
+            { text: '10 Slant Board Calf Raises', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd5-e1', name: 'Overcoming Isometric Squat Push (60°)',
+            method: 'ISOMETRIC HOLD', type: 'isometric', prescription: '3 sets × 30 sec push (Rest 90s)',
+            targetMuscle: 'Patellar Tendon Elastic Stiffness',
+            whyItHelps: 'Pushing hard into an immovable bar builds spring-like tendon stiffness without eccentric soreness.',
+            howToDoIt: 'Set barbell against safety pins at 60° squat depth. Drive upward at 85% max effort for 30 seconds.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 60, target: 30, pain: 2, completed: false },
+              { id: 's2', weight: 60, target: 30, pain: 2, completed: false },
+              { id: 's3', weight: 60, target: 30, pain: 2, completed: false }
+            ]
+          },
+          {
+            id: 'd5-e2', name: 'Assault Bike Squash Rally Intervals',
+            method: 'SQUASH VO2 MAX', type: 'isometric', prescription: '4 sets × 20 sec sprint (40s easy)',
+            targetMuscle: 'Match-Pace Anaerobic Conditioning',
+            whyItHelps: 'Builds elite 5th-game squash endurance while sparing your knees from court impact.',
+            howToDoIt: 'Sprint all-out for 20 seconds (avg rally length), pedal gently for 40 seconds, repeat.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 0, target: 20, pain: 1, completed: false },
+              { id: 's2', weight: 0, target: 20, pain: 1, completed: false },
+              { id: 's3', weight: 0, target: 20, pain: 1, completed: false },
+              { id: 's4', weight: 0, target: 20, pain: 1, completed: false }
+            ]
+          }
+        ]
+      },
+      {
+        dayNumber: 6, shortName: 'Sat',
+        title: 'Day 6: Full-Range ATG Squat & Peterson Step-Ups',
+        target: 'Deep Knee Flexion Strength & Calf Shock Absorption',
+        why: 'Your primary weekend heavy-slow-resistance session to build thick, load-tolerant patellar tendon tissue.',
+        buildsInto: 'Followed immediately by Sunday’s full rest day so net collagen synthesis peaks.',
+        preVas: 2, postVas: 3, settled24h: true, completed: false, noteTags: ['Tendon Strap Used'], dailyNote: '',
+        recovery: { sleep: 8.5, hydration: 3.5, stiffness: 2 },
+        warmup: {
+          duration: '7 MINS',
+          focus: 'Lubricates deep knee flexion and warms VMO.',
+          steps: [
+            { text: '3 min Backward Treadmill Walk', done: false },
+            { text: '20 Wall Tibialis Raises', done: false },
+            { text: '10 per leg Bodyweight ATG Split Squats', done: false },
+            { text: '1 × 45 sec Spanish Squat Isometric Primer', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd6-e1', name: 'Heel-Elevated Full-Depth ATG Squat',
+            method: 'KNEES-OVER-TOES', type: 'reps', prescription: '4 sets × 8 reps (3s down, 3s up)',
+            targetMuscle: 'Full-Range Quads & Patellar Tendon',
+            whyItHelps: 'Heel elevation lets your knees travel safely forward with an upright torso, maximizing tendon remodeling.',
+            howToDoIt: 'Stand on slant board or weight plates, lower slowly for 3s until hamstrings touch calves, drive up smoothly.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 50, target: 8, pain: 2, completed: false },
+              { id: 's2', weight: 55, target: 8, pain: 2, completed: false },
+              { id: 's3', weight: 60, target: 6, pain: 3, completed: false },
+              { id: 's4', weight: 60, target: 6, pain: 3, completed: false }
+            ]
+          },
+          {
+            id: 'd6-e2', name: 'Peterson Step-Up (Heel Lifted)',
+            method: 'KNEES-OVER-TOES', type: 'reps', prescription: '3 sets × 10 reps/leg (3s down)',
+            targetMuscle: 'VMO & Patellar Tendon',
+            whyItHelps: 'Trains the exact ankle-and-knee angle used when pushing off explosively from the T in squash.',
+            howToDoIt: 'Balance on ball of working foot on a low step, slowly lower opposite heel to floor, press back up.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 8, target: 10, pain: 2, completed: false },
+              { id: 's2', weight: 10, target: 10, pain: 2, completed: false },
+              { id: 's3', weight: 10, target: 10, pain: 2, completed: false }
+            ]
+          },
+          {
+            id: 'd6-e3', name: 'Standing Single-Leg Calf Raise',
+            method: 'LOWER LEG ARMOR', type: 'reps', prescription: '3 sets × 12 reps/leg',
+            targetMuscle: 'Gastrocnemius & Achilles Tendon',
+            whyItHelps: 'Strong calves absorb ground impact first so less shock travels up into your kneecap.',
+            howToDoIt: 'Pause 1 second in full stretch at bottom, press high onto big toe.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 16, target: 12, pain: 0, completed: false },
+              { id: 's2', weight: 16, target: 12, pain: 0, completed: false },
+              { id: 's3', weight: 16, target: 12, pain: 0, completed: false }
+            ]
+          }
+        ]
+      },
+      {
+        dayNumber: 7, shortName: 'Sun',
+        title: 'Day 7: Complete Rest & Collagen Remodeling',
+        target: 'Parasympathetic Recovery & Tendon Synthesis',
+        why: 'Tendon collagen synthesis peaks 24–36 hours after Saturday’s heavy slow squats—rest is when your tendon actually gets thicker.',
+        buildsInto: 'Resets baseline pain to ≤ 2/10 so you start Monday fresh and ready to progress.',
+        preVas: 1, postVas: 1, settled24h: true, completed: false, noteTags: [], dailyNote: '',
+        recovery: { sleep: 8.5, hydration: 3.5, stiffness: 1 },
+        warmup: {
+          duration: '5 MINS',
+          focus: 'Gentle circulation and nervous system down-regulation.',
+          steps: [
+            { text: '2 min Box Breathing (4s in, 4s hold, 6s out)', done: false },
+            { text: '15 Ankle Circles Each Direction', done: false }
+          ]
+        },
+        exercises: [
+          {
+            id: 'd7-e1', name: 'Optional Light Wall Sit Relief Hold',
+            method: 'ISOMETRIC RELIEF', type: 'isometric', prescription: '2 sets × 45 sec (Light Effort)',
+            targetMuscle: 'Morning Stiffness Relief',
+            whyItHelps: 'Use only if your knee feels stiff; skip completely if feeling fresh.',
+            howToDoIt: 'Gentle 60° wall sit at low effort. Stop immediately if any discomfort.',
+            userNote: '', kneeDominant: true,
+            sets: [
+              { id: 's1', weight: 0, target: 45, pain: 1, completed: false },
+              { id: 's2', weight: 0, target: 45, pain: 1, completed: false }
+            ]
+          },
+          {
+            id: 'd7-e2', name: 'ATG Seated Pancake Stretch',
+            method: 'ATG MOBILITY', type: 'isometric', prescription: '2 sets × 60 sec hold',
+            targetMuscle: 'Adductors, Hamstrings & Lower Back',
+            whyItHelps: 'Releases deep hip and groin tightness accumulated over the training week.',
+            howToDoIt: 'Sit tall with legs wide, hinge forward slowly from hips and breathe deeply.',
+            userNote: '', kneeDominant: false,
+            sets: [
+              { id: 's1', weight: 0, target: 60, pain: 0, completed: false },
+              { id: 's2', weight: 0, target: 60, pain: 0, completed: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      level: 1,
+      unit: 'kg',
+      selectedDayIndex: 0,
+      days: JSON.parse(JSON.stringify(BASE_PROGRAM))
+    };
+
+    let timerState = { duration: 45, remaining: 45, label: '45s HOLD', running: false, intervalId: null };
+    let guidedState = { steps: [], currentIndex: 0, duration: 45, remaining: 45, running: false, intervalId: null };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.days) && parsed.days.length === 7) {
+            appState = parsed;
+            if (!appState.level) appState.level = 1;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function selectRehabLevel(levelId) {
+      const lvl = REHAB_LEVELS[levelId];
+      if (!lvl) return;
+      appState.level = levelId;
+
+      appState.days.forEach((day, dIdx) => {
+        const baseDay = BASE_PROGRAM[dIdx];
+        if (!baseDay) return;
+        day.exercises.forEach((ex, eIdx) => {
+          const baseEx = baseDay.exercises[eIdx];
+          if (!baseEx) return;
+          ex.sets.forEach((s, sIdx) => {
+            const baseSet = baseEx.sets[sIdx] || baseEx.sets[0];
+            if (!baseSet) return;
+            if (baseSet.weight > 0) {
+              s.weight = Math.round((baseSet.weight * lvl.weightMult) * 2) / 2;
+            }
+            if (ex.type === 'isometric' && ex.kneeDominant && baseSet.target >= 30) {
+              s.target = baseSet.target + lvl.isoBonus;
+            }
+          });
+        });
+      });
+
+      saveState();
+      renderAll();
+      showToast(`Switched to ${lvl.name}. Loads & targets updated!`, 'success');
+    }
+
+    function toggleUnit() {
+      appState.unit = appState.unit === 'kg' ? 'lbs' : 'kg';
+      saveState();
+      renderAll();
+    }
+
+    function formatWeight(kg) {
+      return appState.unit === 'kg' ? Number(kg) : Math.round(Number(kg) * 2.20462 * 10) / 10;
+    }
+
+    function parseInputWeightToKg(val) {
+      const n = parseFloat(val) || 0;
+      return appState.unit === 'kg' ? n : Math.round((n / 2.20462) * 10) / 10;
+    }
+
+    function switchTab(tabName) {
+      ['overview', 'today', 'notes', 'analytics'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (btn) {
+          btn.className = t === tabName
+            ? 'px-3.5 py-1.5 text-xs font-bold bg-surface-3 text-white'
+            : 'px-3.5 py-1.5 text-xs font-bold text-slate-400';
+        }
+        const mob = document.getElementById(`mob-tab-${t}`);
+        if (mob) {
+          mob.className = t === tabName
+            ? 'flex flex-col items-center justify-center text-lime font-extrabold'
+            : 'flex flex-col items-center justify-center text-slate-400';
+        }
+      });
+      if (tabName === 'overview') renderOverviewPage();
+      if (tabName === 'today') renderTodayView();
+      if (tabName === 'notes') renderNotesJournalView();
+      if (tabName === 'analytics') renderAnalyticsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderOverviewPage() {
+      const currentLvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
+      document.getElementById('header-level-subtitle').textContent = currentLvl.name;
+
+      document.getElementById('level-selector-cards').innerHTML = Object.values(REHAB_LEVELS).map(lvl => {
+        const isSelected = appState.level === lvl.id;
+        return `
+          <button onclick="selectRehabLevel(${lvl.id})"
+            style="border-radius:1rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between;"
+            class="p-4 transition ${isSelected ? 'bg-lime-soft' : 'card-inset'}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-extrabold ${isSelected ? 'bg-lime text-dark' : 'bg-surface-3 text-slate-300'}">${lvl.badge}</span>
+                ${isSelected ? '<span class="text-xs font-extrabold text-lime">✓ ACTIVE</span>' : ''}
+              </div>
+              <div class="text-base font-extrabold text-white">${lvl.name}</div>
+              <p class="text-xs text-slate-300" style="margin:0;"><strong>When to pick:</strong> ${lvl.whenToUse}</p>
+            </div>
+            <p class="text-xs text-slate-400 pt-2 mt-2 border-t" style="margin-bottom:0;"><strong>Focus:</strong> ${lvl.goal}</p>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('overview-days-blueprint').innerHTML = appState.days.map((d, idx) => `
+        <div class="card-inset p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-cyan-soft text-cyan">DAY ${d.dayNumber} • ${d.shortName.toUpperCase()}</span>
+              <span class="text-xs font-mono ${d.completed ? 'text-emerald font-bold' : 'text-slate-400'}">${d.completed ? '✓ Completed' : `${d.exercises.length} Moves`}</span>
+            </div>
+            <h4 class="text-base font-extrabold text-white" style="margin:0;">${d.title}</h4>
+            <div class="text-xs text-slate-300"><strong class="text-lime">Targets:</strong> ${d.target}</div>
+            <div class="text-xs text-slate-400"><strong class="text-cyan">Why:</strong> ${d.why}</div>
+            <div class="text-xs text-slate-400"><strong class="text-amber">How it builds:</strong> ${d.buildsInto}</div>
+          </div>
+          <button onclick="selectDay(${idx}); switchTab('today');" class="w-full py-2.5 bg-surface-3 text-xs font-extrabold text-white">
+            Start Day ${d.dayNumber} Workout →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function selectDay(idx) {
+      appState.selectedDayIndex = idx;
+      saveState();
+      renderTodayView();
+    }
+
+    function toggleDayComplete() {
+      const day = appState.days[appState.selectedDayIndex];
+      day.completed = !day.completed;
+      saveState();
+      renderTodayView();
+      showToast(day.completed ? `Day ${day.dayNumber} completed!` : `Day ${day.dayNumber} reopened.`, 'success');
+    }
+
+    function updateVasScore(which, val) {
+      const day = appState.days[appState.selectedDayIndex];
+      const num = parseInt(val, 10) || 0;
+      if (which === 'pre') day.preVas = num; else day.postVas = num;
+      saveState();
+      renderTodayView();
+    }
+
+    function set24hResponse(settled) {
+      appState.days[appState.selectedDayIndex].settled24h = settled;
+      saveState();
+      renderTodayView();
+    }
+
+    function applyFlareUpProtocol() {
+      const day = appState.days[appState.selectedDayIndex];
+      day.exercises.forEach(ex => {
+        if (ex.kneeDominant && ex.type !== 'isometric') {
+          ex.type = 'isometric';
+          ex.method = 'PAIN-RELIEF HOLD';
+          ex.prescription = '4 sets × 45 sec hold';
+          ex.sets.forEach(s => { s.target = 45; s.weight = Math.round(s.weight * 0.7); });
+        }
+      });
+      saveState();
+      renderTodayView();
+      showToast('Converted dynamic knee sets to 45s Pain-Relief Isometric Holds.', 'warning');
+    }
+
+    function renderDaySelectorStrip() {
+      const strip = document.getElementById('day-selector-strip');
+      strip.innerHTML = appState.days.map((d, idx) => {
+        const isSel = idx === appState.selectedDayIndex;
+        const cls = isSel
+          ? 'bg-lime text-dark font-extrabold'
+          : (d.completed ? 'bg-emerald-soft text-emerald font-bold' : 'card-inset text-slate-300');
+        return `
+          <button onclick="selectDay(${idx})" class="py-2 px-1 rounded-xl text-center text-xs ${cls}">
+            <div>${d.shortName}</div>
+            <div class="text-[10px] font-mono">${d.completed ? '✓' : 'D' + d.dayNumber}</div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('microcycle-progress-text').textContent = `${appState.days.filter(d => d.completed).length}/7 Days Done`;
+    }
+
+    function renderVasMonitor() {
+      const day = appState.days[appState.selectedDayIndex];
+      const peak = Math.max(day.preVas, day.postVas);
+      document.getElementById('pre-vas-slider').value = day.preVas;
+      document.getElementById('post-vas-slider').value = day.postVas;
+      document.getElementById('pre-vas-value').textContent = `${day.preVas} / 10`;
+      document.getElementById('post-vas-value').textContent = `${day.postVas} / 10`;
+
+      document.getElementById('resp-settled-yes').className = day.settled24h
+        ? 'px-2.5 py-1 text-xs font-extrabold bg-emerald-soft text-emerald'
+        : 'px-2.5 py-1 text-xs bg-surface-3 text-slate-400';
+      document.getElementById('resp-settled-no').className = !day.settled24h
+        ? 'px-2.5 py-1 text-xs font-extrabold bg-amber-soft text-amber'
+        : 'px-2.5 py-1 text-xs bg-surface-3 text-slate-400';
+
+      const swapBtn = document.getElementById('flareup-swap-btn');
+      const badge = document.getElementById('vas-zone-badge');
+      const text = document.getElementById('vas-clinical-text');
+      const box = document.getElementById('vas-clinical-advice');
+
+      if (peak <= 3) {
+        badge.textContent = '0–3 Safe Zone';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-soft text-emerald';
+        box.className = 'p-3 rounded-xl bg-emerald-soft flex items-center justify-between gap-3';
+        text.innerHTML = '<strong>Safe Zone (0–3):</strong> Pain is controlled. Complete your sets and add +2.5 kg next week if tempo feels smooth.';
+        swapBtn.classList.add('hidden');
+      } else if (peak <= 5) {
+        badge.textContent = '4–5 Hold Steady';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-soft text-amber';
+        box.className = 'p-3 rounded-xl bg-amber-soft flex items-center justify-between gap-3';
+        text.innerHTML = '<strong>Yellow Zone (4–5):</strong> Keep weights the same today—do not increase load until morning stiffness settles.';
+        swapBtn.classList.add('hidden');
+      } else {
+        badge.textContent = '6–10 Flare-Up';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-pink-soft text-pink';
+        box.className = 'p-3 rounded-xl bg-pink-soft flex items-center justify-between gap-3';
+        text.innerHTML = '<strong>Red Zone (6–10):</strong> Tendon is irritated. Tap the button to swap dynamic lunges for pain-relieving isometric holds.';
+        swapBtn.classList.remove('hidden');
+      }
+    }
+
+    function renderTodayView() {
+      const day = appState.days[appState.selectedDayIndex];
+      const currentLvl = REHAB_LEVELS[appState.level] || REHAB_LEVELS[1];
+
+      renderDaySelectorStrip();
+      renderVasMonitor();
+
+      document.getElementById('day-badge').textContent = `DAY ${day.dayNumber} • ${day.shortName.toUpperCase()}`;
+      document.getElementById('day-level-badge').textContent = currentLvl.badge;
+      document.getElementById('day-title').textContent = day.title;
+      document.getElementById('day-target-text').textContent = day.target;
+      document.getElementById('day-why-text').textContent = day.why;
+      document.getElementById('day-builds-text').textContent = day.buildsInto;
+      document.getElementById('complete-day-btn').textContent = day.completed ? 'Completed ✓' : 'Complete Day ✓';
+
+      const recCard = document.getElementById('recovery-checkin-card');
+      if (day.dayNumber === 7) {
+        recCard.classList.remove('hidden');
+        document.getElementById('rec-sleep').value = day.recovery.sleep;
+        document.getElementById('rec-hydration').value = day.recovery.hydration;
+        document.getElementById('rec-stiffness').value = day.recovery.stiffness;
+      } else {
+        recCard.classList.add('hidden');
+      }
+
+      renderWarmupCard(day);
+
+      document.getElementById('exercises-container').innerHTML = day.exercises.map((ex, exIdx) => {
+        const isIso = ex.type === 'isometric';
+        const doneCount = ex.sets.filter(s => s.completed).length;
+
+        return `
+          <div class="card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap justify-between items-start gap-2 pb-3 border-b">
+              <div class="space-y-1 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold ${isIso ? 'bg-lime-soft text-lime' : 'bg-cyan-soft text-cyan'}">
+                    ${ex.method || (isIso ? 'ISOMETRIC HOLD' : 'KNEES-OVER-TOES')}
+                  </span>
+                  <span class="text-xs font-mono font-bold text-slate-300">${ex.prescription || ''}</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white" style="margin:4px 0 0 0;">${ex.name}</h4>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isIso ? `<button onclick="startQuickIsoTimer(${ex.sets[0]?.target || 45})" class="px-3 py-1.5 bg-lime text-dark text-xs font-mono font-extrabold">⏱ ${ex.sets[0]?.target || 45}s</button>` : ''}
+                <button onclick="toggleExerciseNoteDrawer('${ex.id}')" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-cyan">Note</button>
+                <button onclick="removeExercise(${exIdx})" class="px-2.5 py-1.5 text-slate-400 text-xs" title="Remove">✕</button>
+              </div>
+            </div>
+
+            <div class="card-inset p-3 space-y-1.5 text-xs">
+              <div><strong class="text-lime">🎯 Targets:</strong> <span class="text-slate-200">${ex.targetMuscle || 'Patellar Tendon & Quads'}</span></div>
+              <div><strong class="text-cyan">💡 Why it helps:</strong> <span class="text-slate-300">${ex.whyItHelps || ex.cue || ''}</span></div>
+              <div><strong class="text-amber">📋 How to perform:</strong> <span class="text-slate-300">${ex.howToDoIt || ex.cue || ''}</span></div>
+            </div>
+
+            <div id="ex-note-drawer-${ex.id}" class="${ex.userNote ? '' : 'hidden'}">
+              <input type="text" value="${(ex.userNote || '').replace(/"/g, '&quot;')}" oninput="updateExerciseNote(${exIdx}, this.value)" placeholder="Add personal cue (e.g., slant board angle, strap feel)..." class="w-full" />
+            </div>
+
+            <div class="space-y-2">
+              ${ex.sets.map((s, sIdx) => `
+                <div class="set-row-card ${s.completed ? 'completed' : ''}">
+                  <div class="text-center">
+                    <span class="text-[10px] text-slate-400 block">SET</span>
+                    <strong class="font-mono text-sm text-white">${sIdx + 1}</strong>
+                  </div>
+
+                  <div class="set-field-box">
+                    <span class="set-field-label">Weight (${appState.unit})</span>
+                    <input type="number" step="0.5" min="0" value="${formatWeight(s.weight)}"
+                      onchange="updateSetField(${exIdx},${sIdx},'weight',this.value)" />
+                  </div>
+
+                  <div class="set-field-box">
+                    <span class="set-field-label">${isIso ? 'Hold (Sec)' : 'Reps'}</span>
+                    <input type="number" min="1" value="${s.target}"
+                      onchange="updateSetField(${exIdx},${sIdx},'target',this.value)" />
+                  </div>
+
+                  <div class="set-field-box">
+                    <span class="set-field-label">Pain (0-10)</span>
+                    <input type="number" min="0" max="10" value="${s.pain}"
+                      onchange="updateSetField(${exIdx},${sIdx},'pain',this.value)" />
+                  </div>
+
+                  <button onclick="toggleSetComplete(${exIdx},${sIdx})"
+                    class="py-2.5 px-2 text-xs font-extrabold ${s.completed ? 'bg-lime text-dark' : 'bg-surface-3 text-slate-200'}">
+                    ${s.completed ? 'Done ✓' : 'Log'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <button onclick="addSet(${exIdx})" class="px-3 py-1.5 bg-surface-3 text-xs font-bold text-cyan">+ Add Set</button>
+              <span class="text-xs font-mono text-slate-400">${doneCount} of ${ex.sets.length} sets logged</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderDailyNotesCard();
+    }
+
+    function renderWarmupCard(day) {
+      const wu = day.warmup || { duration: '5 MINS', focus: 'Tendon prep', steps: [] };
+      document.getElementById('warmup-duration-badge').textContent = wu.duration;
+      document.getElementById('warmup-subtitle').textContent = wu.focus;
+      document.getElementById('warmup-steps-list').innerHTML = wu.steps.map((st, idx) => `
+        <button onclick="toggleWarmupStep(${idx})" style="border-radius:0.85rem;"
+          class="p-3 text-left text-xs ${st.done ? 'bg-emerald-soft text-slate-300 line-through' : 'card-inset text-slate-200'}">
+          ${st.done ? '✓ ' : '○ '}${st.text}
+        </button>
+      `).join('');
+    }
+
+    function toggleWarmupStep(idx) {
+      const d = appState.days[appState.selectedDayIndex];
+      d.warmup.steps[idx].done = !d.warmup.steps[idx].done;
+      saveState();
+      renderTodayView();
+    }
+
+    function toggleAllWarmup() {
+      const d = appState.days[appState.selectedDayIndex];
+      const all = d.warmup.steps.every(s => s.done);
+      d.warmup.steps.forEach(s => s.done = !all);
+      saveState();
+      renderTodayView();
+    }
+
+    function renderDailyNotesCard() {
+      const day = appState.days[appState.selectedDayIndex];
+      if (!Array.isArray(day.noteTags)) day.noteTags = [];
+      document.getElementById('daily-note-tags-container').innerHTML = QUICK_NOTE_TAGS.map(tag => {
+        const active = day.noteTags.includes(tag);
+        return `<button onclick="toggleDailyNoteTag('${tag}')" class="px-3 py-1.5 text-xs font-bold ${active ? 'bg-lime-soft text-lime' : 'card-inset text-slate-400'}">${active ? '✓ ' : '+ '}${tag}</button>`;
+      }).join('');
+      document.getElementById('daily-session-note-input').value = day.dailyNote || '';
+    }
+
+    function toggleDailyNoteTag(tag) {
+      const d = appState.days[appState.selectedDayIndex];
+      const i = d.noteTags.indexOf(tag);
+      if (i >= 0) d.noteTags.splice(i, 1); else d.noteTags.push(tag);
+      saveState();
+      renderDailyNotesCard();
+    }
+
+    function updateDailyNoteText(val) { appState.days[appState.selectedDayIndex].dailyNote = val; saveState(); }
+    function toggleExerciseNoteDrawer(id) { document.getElementById(`ex-note-drawer-${id}`)?.classList.toggle('hidden'); }
+    function updateExerciseNote(idx, val) { appState.days[appState.selectedDayIndex].exercises[idx].userNote = val; saveState(); }
+
+    function updateSetField(exIdx, sIdx, field, raw) {
+      const s = appState.days[appState.selectedDayIndex].exercises[exIdx].sets[sIdx];
+      if (field === 'weight') s.weight = parseInputWeightToKg(raw);
+      else if (field === 'target') s.target = Math.max(1, parseInt(raw, 10) || 1);
+      else if (field === 'pain') s.pain = Math.min(10, Math.max(0, parseInt(raw, 10) || 0));
+      saveState();
+      renderTodayView();
+    }
+
+    function toggleSetComplete(exIdx, sIdx) {
+      const ex = appState.days[appState.selectedDayIndex].exercises[exIdx];
+      ex.sets[sIdx].completed = !ex.sets[sIdx].completed;
+      saveState();
+      renderTodayView();
+      if (ex.sets[sIdx].completed) {
+        setTimerPreset(ex.type === 'isometric' ? 60 : 90, ex.type === 'isometric' ? '60s REST' : '90s REST');
+      }
+    }
+
+    function addSet(exIdx) {
+      const sets = appState.days[appState.selectedDayIndex].exercises[exIdx].sets;
+      const last = sets[sets.length - 1] || { weight: 10, target: 8, pain: 1 };
+      sets.push({ id: 's' + Date.now(), weight: last.weight, target: last.target, pain: last.pain, completed: false });
+      saveState();
+      renderTodayView();
+    }
+
+    function removeExercise(exIdx) {
+      appState.days[appState.selectedDayIndex].exercises.splice(exIdx, 1);
+      saveState();
+      renderTodayView();
+    }
+
+    function updateRecoveryMetric(m, v) {
+      appState.days[appState.selectedDayIndex].recovery[m] = parseFloat(v) || 0;
+      saveState();
+    }
+
+    function openAddExerciseModal() { document.getElementById('add-exercise-modal').classList.remove('hidden'); }
+    function closeAddExerciseModal() { document.getElementById('add-exercise-modal').classList.add('hidden'); }
+
+    function handleAddExercise(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-ex-name').value.trim();
+      const type = document.getElementById('new-ex-type').value;
+      const tempo = document.getElementById('new-ex-tempo').value.trim();
+      const targetMuscle = document.getElementById('new-ex-target').value.trim() || 'Patellar Tendon & Quads';
+      const cue = document.getElementById('new-ex-cue').value.trim() || 'Move with smooth, controlled tempo.';
+      if (!name) return;
+
+      appState.days[appState.selectedDayIndex].exercises.push({
+        id: 'c-' + Date.now(),
+        name,
+        method: type === 'isometric' ? 'ISOMETRIC HOLD' : 'KNEES-OVER-TOES',
+        type,
+        prescription: `3 sets • ${tempo}`,
+        targetMuscle,
+        whyItHelps: cue,
+        howToDoIt: cue,
+        userNote: '',
+        kneeDominant: true,
+        sets: [
+          { id: 's1', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false },
+          { id: 's2', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false },
+          { id: 's3', weight: 10, target: type === 'isometric' ? 45 : 8, pain: 1, completed: false }
+        ]
+      });
+
+      saveState();
+      closeAddExerciseModal();
+      renderTodayView();
+      showToast(`Added "${name}" to workout.`, 'success');
+    }
+
+    function renderNotesJournalView() {
+      const q = (document.getElementById('journal-search-input')?.value || '').toLowerCase();
+      const tag = document.getElementById('journal-tag-filter')?.value || 'ALL';
+      const list = appState.days.filter(d => (tag === 'ALL' || (d.noteTags || []).includes(tag)) && (!q || d.title.toLowerCase().includes(q) || (d.dailyNote || '').toLowerCase().includes(q)));
+      document.getElementById('journal-entries-container').innerHTML = list.map((d) => {
+        const idx = appState.days.findIndex(item => item.dayNumber === d.dayNumber);
+        return `
+          <div class="card p-4 space-y-2">
+            <div class="flex justify-between items-center gap-2">
+              <strong class="text-white text-sm">${d.title}</strong>
+              <button onclick="selectDay(${idx}); switchTab('today');" class="px-3 py-1 bg-surface-3 text-xs font-bold text-lime">Open Day →</button>
+            </div>
+            <div class="text-xs font-mono text-cyan">Pain: Pre ${d.preVas}/10 → Post ${d.postVas}/10</div>
+            <p class="text-xs text-slate-300" style="margin:0;">${d.dailyNote || 'No notes logged for this day yet.'}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAnalyticsView() {
+      let vasSum = 0, loadKg = 0, doneSets = 0, totSets = 0;
+      appState.days.forEach(d => {
+        vasSum += d.postVas;
+        d.exercises.forEach(ex => ex.sets.forEach(s => {
+          totSets++;
+          if (s.completed) {
+            doneSets++;
+            loadKg += ex.type === 'isometric' ? s.weight * 4 : s.weight * s.target;
+          }
+        }));
+      });
+      document.getElementById('analytics-avg-vas').textContent = `${(vasSum / 7).toFixed(1)}/10`;
+      document.getElementById('analytics-total-load').textContent = `${Math.round(formatWeight(loadKg))} ${appState.unit}`;
+      document.getElementById('analytics-adherence').textContent = `${totSets ? Math.round((doneSets / totSets) * 100) : 0}%`;
+
+      document.getElementById('analytics-chart-container').innerHTML = appState.days.map(d => `
+        <div class="card-inset p-2.5 flex items-center justify-between text-xs">
+          <strong class="text-white">${d.shortName} (Day ${d.dayNumber})</strong>
+          <span class="font-mono font-bold ${d.postVas <= 3 ? 'text-emerald' : 'text-amber'}">Post Pain: ${d.postVas}/10</span>
+        </div>
+      `).join('');
+
+      document.getElementById('benchmarks-list').innerHTML = `
+        <div class="card-inset p-3 flex justify-between text-xs"><span>Pain-Free Isometric Hold</span><strong class="font-mono text-lime">4 × 45s @ VAS ≤ 3</strong></div>
+        <div class="card-inset p-3 flex justify-between text-xs"><span>ATG Split Squat (Full Depth)</span><strong class="font-mono text-cyan">3 × 8 Reps</strong></div>
+        <div class="card-inset p-3 flex justify-between text-xs"><span>24h Morning Stiffness</span><strong class="font-mono text-emerald">Settles to Baseline</strong></div>
+      `;
+    }
+
+    function formatSeconds(sec) {
+      return `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const f = formatSeconds(timerState.remaining);
+      document.getElementById('timer-display').textContent = f;
+      document.getElementById('modal-timer-display').textContent = f;
+      document.getElementById('timer-mode-label').textContent = timerState.label;
+      document.getElementById('timer-start-btn').textContent = timerState.running ? 'Pause' : 'Start';
+      document.getElementById('modal-timer-start-btn').textContent = timerState.running ? 'Pause' : 'Start';
+    }
+
+    function setTimerPreset(sec, lbl) {
+      clearInterval(timerState.intervalId);
+      timerState = { duration: sec, remaining: sec, label: lbl, running: false, intervalId: null };
+      updateTimerUI();
+    }
+
+    function startQuickIsoTimer(sec) {
+      setTimerPreset(sec, `${sec}s HOLD`);
+      toggleTimer();
+      showToast(`Started ${sec}s isometric hold.`, 'info');
+    }
+
+    function toggleTimer() {
+      if (timerState.running) {
+        clearInterval(timerState.intervalId);
+        timerState.running = false;
+        updateTimerUI();
+        return;
+      }
+      if (timerState.remaining <= 0) timerState.remaining = timerState.duration;
+      timerState.running = true;
+      updateTimerUI();
+      timerState.intervalId = setInterval(() => {
+        timerState.remaining--;
+        if (timerState.remaining <= 0) {
+          timerState.remaining = 0;
+          timerState.running = false;
+          clearInterval(timerState.intervalId);
+          showToast('Timer Complete!', 'success');
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerState.intervalId);
+      timerState.running = false;
+      timerState.remaining = timerState.duration;
+      updateTimerUI();
+    }
+
+    function openTimerModal() { document.getElementById('timer-modal').classList.remove('hidden'); }
+    function closeTimerModal() { document.getElementById('timer-modal').classList.add('hidden'); }
+
+    function openGuidedPlayer() {
+      const day = appState.days[appState.selectedDayIndex];
+      guidedState.steps = [
+        { kind: 'warmup', phase: 'STEP 1 • WARM-UP', title: 'Quick Tendon Primer', prescription: `${day.warmup.steps.length} Drills`, cue: day.warmup.steps.map(s => s.text).join(' • '), seconds: 60 },
+        ...day.exercises.map((ex, i) => ({
+          kind: 'exercise',
+          exIdx: i,
+          phase: ex.method,
+          title: ex.name,
+          prescription: ex.prescription,
+          cue: ex.howToDoIt || ex.whyItHelps,
+          seconds: ex.type === 'isometric' ? (ex.sets[0]?.target || 45) : 60
+        }))
+      ];
+      loadGuidedStep(0);
+      document.getElementById('guided-player-modal').classList.remove('hidden');
+    }
+
+    function closeGuidedPlayer() {
+      clearInterval(guidedState.intervalId);
+      guidedState.running = false;
+      document.getElementById('guided-player-modal').classList.add('hidden');
+      renderTodayView();
+    }
+
+    function loadGuidedStep(idx) {
+      clearInterval(guidedState.intervalId);
+      guidedState.running = false;
+      guidedState.currentIndex = idx;
+      const st = guidedState.steps[idx];
+      guidedState.duration = st.seconds;
+      guidedState.remaining = st.seconds;
+      document.getElementById('player-step-counter').textContent = `BLOCK ${idx + 1} OF ${guidedState.steps.length}`;
+      document.getElementById('player-phase-badge').textContent = st.phase;
+      document.getElementById('player-move-title').textContent = st.title;
+      document.getElementById('player-move-prescription').textContent = st.prescription;
+      document.getElementById('player-move-cue').textContent = st.cue;
+      const segs = document.getElementById('player-progress-segments');
+      segs.style.gridTemplateColumns = `repeat(${guidedState.steps.length}, 1fr)`;
+      segs.innerHTML = guidedState.steps.map((_, i) => `<div style="height:6px;border-radius:99px;background:${i <= idx ? '#a4ff00' : '#252932'}"></div>`).join('');
+      updateGuidedUI();
+    }
+
+    function updateGuidedUI() {
+      document.getElementById('player-timer-readout').textContent = formatSeconds(guidedState.remaining);
+      const pct = guidedState.duration > 0 ? guidedState.remaining / guidedState.duration : 0;
+      document.getElementById('player-ring-arc').style.strokeDashoffset = (326.7 * (1 - pct)).toFixed(1);
+      document.getElementById('player-play-btn').textContent = guidedState.running ? 'Pause' : 'Start Timer';
+    }
+
+    function toggleGuidedTimer() {
+      if (guidedState.running) {
+        clearInterval(guidedState.intervalId);
+        guidedState.running = false;
+        updateGuidedUI();
+        return;
+      }
+      guidedState.running = true;
+      updateGuidedUI();
+      guidedState.intervalId = setInterval(() => {
+        guidedState.remaining--;
+        if (guidedState.remaining <= 0) {
+          guidedState.remaining = 0;
+          guidedState.running = false;
+          clearInterval(guidedState.intervalId);
+          showToast('Block Complete!', 'success');
+        }
+        updateGuidedUI();
+      }, 1000);
+    }
+
+    function prevGuidedStep() { if (guidedState.currentIndex > 0) loadGuidedStep(guidedState.currentIndex - 1); }
+
+    function completeAndNextGuidedStep() {
+      const day = appState.days[appState.selectedDayIndex];
+      const st = guidedState.steps[guidedState.currentIndex];
+      if (st.kind === 'warmup') day.warmup.steps.forEach(s => s.done = true);
+      else if (st.kind === 'exercise') {
+        const next = day.exercises[st.exIdx]?.sets.find(s => !s.completed);
+        if (next) next.completed = true;
+      }
+      saveState();
+      if (guidedState.currentIndex < guidedState.steps.length - 1) loadGuidedStep(guidedState.currentIndex + 1);
+      else closeGuidedPlayer();
+    }
+
+    function openInstallModal() { document.getElementById('install-modal').classList.remove('hidden'); }
+    function closeInstallModal() { document.getElementById('install-modal').classList.add('hidden'); }
+
+    function exportWorkoutData(fmt) {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `SquashTendonPro.${fmt}`;
+      a.click();
+    }
+
+    function importWorkoutData(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (d.days) { appState = d; saveState(); renderAll(); showToast('Backup restored!', 'success'); }
+        } catch (err) {}
+      };
+      r.readAsText(f);
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-xl card text-xs font-bold text-white';
+      el.style.borderColor = 'rgba(164,255,0,0.5)';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function renderAll() {
+      document.getElementById('unit-toggle').textContent = appState.unit.toUpperCase();
+      renderOverviewPage();
+      renderTodayView();
+      updateTimerUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
